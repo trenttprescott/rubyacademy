@@ -15,7 +15,6 @@
   body{font-family:'Poppins',sans-serif; background:#FFF6FF; overflow-x:hidden; transition:all .6s ease; padding-bottom:90px;}
   h1,h2,h3{font-family:'Baloo 2',cursive;}
   section{scroll-margin-top:20px;}
-  /* GOLD STAR - USES ★ CHARACTER, NOT ✨ EMOJI, SO IT SHOWS GOLD ON ALL PHONES */
   .gold-star{color:#FFB020; font-size:1.05em; line-height:1; text-shadow:0 0 8px rgba(255,176,32,.6);}
   .glass{background:rgba(255,255,255,.9); backdrop-filter:blur(16px); border:1px solid rgba(255,255,255,.9); box-shadow:0 20px 40px rgba(124,92,255,.15); transition:all .5s;}
   .grad-text{background:linear-gradient(90deg,var(--accent),var(--accent2),var(--accent3)); -webkit-background-clip:text; -webkit-text-fill-color:transparent;}
@@ -58,7 +57,6 @@
   .mobile-nav .m-btn:active{transform:scale(.88);}
   .mobile-nav .m-btn:hover{transform:scale(1.15);}
   @keyframes circleBounce{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-4px) scale(1.06)}}
-  /* ORBIT BADGE - CLOSE TO OTHERS, NEW TAG INSIDE EDGE SO IT SHOWS ON LITTLE PHONES TOO */
   .orbit-wrap{flex-shrink:0; position:relative; padding-top:8px; padding-right:14px; padding-bottom:4px; margin-left:2px; overflow:visible !important;}
   .orbit-btn{width:66px; height:66px; min-width:66px; min-height:66px; border-radius:50%; position:relative; display:flex; align-items:center; justify-content:center; cursor:pointer; border:none; padding:0; background:#2B2D5C; box-shadow:0 0 0 3px #FFD93D, 0 10px 22px rgba(43,45,92,.45); animation:orbitBounce 2.2s ease-in-out infinite; flex-shrink:0; overflow:visible;}
   .orbit-btn:active{transform:scale(.92);}
@@ -68,22 +66,25 @@
   .orbit-svg text{font-family:'Poppins',sans-serif; font-size:10.5px; font-weight:900; letter-spacing:1.8px; fill:#FFD93D;}
   .orbit-center{position:absolute; width:36px; height:36px; border-radius:50%; background:white; display:flex; align-items:center; justify-content:center; overflow:hidden; box-shadow:0 4px 10px rgba(0,0,0,.25); border:2px solid #FFD93D; z-index:2;}
   .orbit-center img{width:100%; height:100%; object-fit:cover; display:block;}
-  /* NEW TAG - INSIDE, NOT OFF-SCREEN, ALWAYS VISIBLE ON LITTLE PHONES */
   .orbit-new{position:absolute; top:0; right:0; background:#FF2E7E; color:white; font-size:8px; font-weight:900; letter-spacing:.3px; padding:4px 7px; border-radius:999px; box-shadow:0 3px 8px rgba(0,0,0,.35); border:2px solid white; z-index:10; animation:wiggle 1.5s ease-in-out infinite; white-space:nowrap; line-height:1.2;}
   .hero-actions{display:flex; flex-wrap:wrap; gap:10px; align-items:stretch;}
   .hero-actions .hero-row{display:flex; gap:10px; width:100%;}
   .hero-actions .hero-row > *{flex:1;}
-  .ruby-combo{display:flex; align-items:stretch; background:white; border-radius:999px; box-shadow:0 8px 20px rgba(124,92,255,.15); overflow:hidden; border:1px solid rgba(255,255,255,.9); flex:1; min-width:0;}
-  .ruby-combo .talk-part{flex:1; display:flex; align-items:center; justify-content:center; gap:6px; padding:13px 10px; font-weight:800; font-size:14px; color:#2B2D5C; cursor:pointer; background:white; border:none; white-space:nowrap; min-width:0;}
+  /* FIXED COMBO - ONE CLEAN PILL, NO SPLIT, NO CUT OFF */
+  .ruby-combo{display:flex; align-items:stretch; width:100%; min-width:0; background:white; border-radius:999px; box-shadow:0 8px 20px rgba(124,92,255,.15); overflow:hidden; border:1px solid rgba(255,255,255,.9);}
+  .ruby-combo .talk-part{flex:1 1 auto; min-width:0; display:flex; align-items:center; justify-content:center; gap:6px; padding:13px 8px; font-weight:800; font-size:14px; line-height:1.2; color:#2B2D5C; cursor:pointer; background:white; border:none; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
   .ruby-combo .talk-part:active{background:#FFF0F6;}
-  .ruby-combo .mute-part{width:46px; min-width:46px; display:flex; align-items:center; justify-content:center; font-size:18px; cursor:pointer; background:#FFE8F2; border:none; border-left:1px solid #FFE0EE; transition:.2s;}
+  .ruby-combo .talk-part.talk-grad{flex:1 1 auto; min-width:0; background:linear-gradient(90deg,#FF2E7E,#7C5CFF) !important; color:white !important; text-shadow:0 1px 2px rgba(0,0,0,.2);}
+  .ruby-combo .mute-part{width:48px; min-width:48px; max-width:48px; flex:0 0 48px; display:flex; align-items:center; justify-content:center; font-size:18px; line-height:1; cursor:pointer; background:#FFE8F2; border:none; border-left:1px solid #FFE0EE; transition:.2s; padding:0;}
   .ruby-combo .mute-part.muted{background:#2B2D5C; color:white;}
   .ruby-combo .mute-part:active{transform:scale(.9);}
   .hero-portal-btn{background:linear-gradient(90deg,#FF2E7E,#FFD93D,#00D68F,#2D9CDB,#7C5CFF,#FF2E7E) !important; background-size:300% 100% !important; color:white !important; padding:14px 20px !important; font-size:15px !important; font-weight:900 !important; box-shadow:0 0 0 3px white, 0 12px 25px rgba(255,46,126,.5) !important; animation:rainbow 3s linear infinite, bounceBtn 1.8s ease-in-out infinite !important; position:relative !important; border:none !important; width:100% !important; display:flex !important; align-items:center !important; justify-content:center !important; gap:6px !important; border-radius:999px !important; text-shadow:0 1px 3px rgba(0,0,0,.35);}
   .hero-portal-btn::after{content:"★ NEW!"; position:absolute; top:-11px; right:12px; background:#FFD93D; color:#2B2D5C; font-size:9px; font-weight:900; padding:3px 7px; border-radius:999px; box-shadow:0 4px 10px rgba(0,0,0,.15); animation:wiggle 1.5s ease-in-out infinite;}
-  .ruby-actions{display:flex; flex-wrap:wrap; gap:8px; width:100%;}
-  .ruby-actions button{flex:1 1 auto; min-width:0; white-space:nowrap; justify-content:center;}
-  .ruby-actions .ruby-combo{flex:1 1 200px;}
+  /* FIXED RUBY ACTIONS - STACKED, NOT SQUEEZED SIDE-BY-SIDE */
+  .ruby-actions{display:flex; flex-direction:column; gap:10px; width:100%; min-width:0;}
+  .ruby-actions .ruby-row{display:flex; gap:10px; width:100%; min-width:0;}
+  .ruby-actions .ruby-row button{flex:1 1 0; min-width:0; white-space:nowrap; justify-content:center; padding:12px 8px !important; font-size:13.5px !important;}
+  .ruby-actions .ruby-full{width:100%; justify-content:center;}
   .switch{position:relative; width:52px; height:30px; display:inline-block; flex-shrink:0; cursor:pointer;}
   .switch input{display:none;}
   .slider{position:absolute; inset:0; background:#D1D5DB; border-radius:999px; transition:.3s;}
@@ -118,10 +119,9 @@
   body.calm-mode{background:#F5F1E8!important;}
   body.calm-mode .grad-btn{background:#A8C5B5!important; box-shadow:none!important;}
   @media(max-width:1024px){ .logo-img{width:42px;height:42px;} .enrol-btn{padding:8px 12px !important; font-size:11px !important;} }
-  @media(max-width:768px){ .hero-img-wrap{height:260px;} .ruby-img-wrap{height:230px;} h1{font-size:2.2rem !important; line-height:1.1 !important;} .wa-label{display:none;} #waPopup{padding:10px;} .wa-card{max-width:320px; max-height:76vh; border-radius:1rem;} .hero-actions{flex-direction:column;} .hero-actions .hero-row{flex-direction:column;} .hero-actions .hero-row > *{width:100%;} .ruby-combo .talk-part{padding:13px 10px; font-size:13.5px;} .hero-portal-btn{font-size:14px !important; padding:13px 16px !important;} .voice-row{display:grid !important; grid-template-columns:1fr 1fr; gap:8px;} .voice-row button{width:100%; padding:9px 4px !important; font-size:11px !important;} .ruby-actions button{padding:11px 8px !important; font-size:12.5px !important;} .wa-btn{width:54px;height:54px; bottom:16px; right:12px;} .wa-btn svg{width:28px;height:28px;} .mobile-nav .m-btn{width:38px;height:38px;min-width:38px;min-height:38px;font-size:17px;} .orbit-btn{width:60px;height:60px;min-width:60px;min-height:60px;} .orbit-center{width:32px;height:32px;} .orbit-svg text{font-size:10px; letter-spacing:1.5px;} .orbit-new{font-size:7.5px; padding:3px 6px; top:0; right:2px;} }
-  /* VERY SMALL PHONES - SHRINK EVERYTHING SO NEW TAG FITS AND NOTHING GETS CUT */
-  @media(max-width:380px){ .mobile-nav{gap:5px; padding-right:14px; padding-top:12px;} .mobile-left{gap:5px;} .mobile-nav .m-btn{width:34px;height:34px;min-width:34px;min-height:34px;font-size:15px;} .orbit-wrap{padding-top:10px; padding-right:12px;} .orbit-btn{width:54px;height:54px;min-width:54px;min-height:54px;} .orbit-center{width:28px;height:28px;} .orbit-svg text{font-size:9px; letter-spacing:1.2px;} .orbit-new{font-size:7px; padding:3px 5px; top:0; right:0;} .logo-img{width:38px;height:38px;} }
-  @media(min-width:769px){ .hero-actions .hero-row{flex-direction:row;} }
+  @media(max-width:768px){ .hero-img-wrap{height:260px;} .ruby-img-wrap{height:230px;} h1{font-size:2.2rem !important; line-height:1.1 !important;} .wa-label{display:none;} #waPopup{padding:10px;} .wa-card{max-width:320px; max-height:76vh; border-radius:1rem;} .hero-actions{flex-direction:column;} .hero-actions .hero-row{flex-direction:column;} .hero-actions .hero-row > *{width:100%;} .ruby-combo .talk-part{padding:13px 8px; font-size:13.5px;} .hero-portal-btn{font-size:14px !important; padding:13px 16px !important;} .voice-row{display:grid !important; grid-template-columns:1fr 1fr; gap:8px;} .voice-row button{width:100%; padding:9px 4px !important; font-size:11px !important;} .wa-btn{width:54px;height:54px; bottom:16px; right:12px;} .wa-btn svg{width:28px;height:28px;} .mobile-nav .m-btn{width:38px;height:38px;min-width:38px;min-height:38px;font-size:17px;} .orbit-btn{width:60px;height:60px;min-width:60px;min-height:60px;} .orbit-center{width:32px;height:32px;} .orbit-svg text{font-size:10px; letter-spacing:1.5px;} .orbit-new{font-size:7.5px; padding:3px 6px; top:0; right:2px;} }
+  @media(max-width:380px){ .mobile-nav{gap:5px; padding-right:14px; padding-top:12px;} .mobile-left{gap:5px;} .mobile-nav .m-btn{width:34px;height:34px;min-width:34px;min-height:34px;font-size:15px;} .orbit-wrap{padding-top:10px; padding-right:12px;} .orbit-btn{width:54px;height:54px;min-width:54px;min-height:54px;} .orbit-center{width:28px;height:28px;} .orbit-svg text{font-size:9px; letter-spacing:1.2px;} .orbit-new{font-size:7px; padding:3px 5px; top:0; right:0;} .logo-img{width:38px;height:38px;} .ruby-combo .talk-part{font-size:13px; padding:12px 6px;} .ruby-combo .mute-part{width:44px; min-width:44px; max-width:44px; flex-basis:44px;} }
+  @media(min-width:769px){ .hero-actions .hero-row{flex-direction:row;} .ruby-actions{flex-direction:column;} }
 </style>
 </head>
 <body id="body" class="girl-mode">
@@ -209,7 +209,7 @@
     <div class="text-center lg:text-left slide-in">
       <span class="glass inline-block px-4 py-2 rounded-full text-xs font-bold">📍 ZAKA DISTRICT • ECD A TO GRADE 2 • DIRECTOR: SIR SUNGAI NIXON</span>
       <h1 class="text-5xl lg:text-6xl font-black leading-[1.05] mt-5" id="heroTitle">Raising Little Lights<br><span class="grad-text">To Arise and Shine</span> <span class="gold-star">★</span></h1>
-      <p class="text-base sm:text-lg text-gray-600 mt-4" id="heroDesc">A nurturing, futuristic Infant School where curious minds play, learn &amp; grow. Safe • Creative • Joyful • Future-Ready.</p>
+      <p class="text-base sm:text-lg text-gray-600 mt-4" id="heroDesc">A nurturing, futuristic kindergarten where curious minds play, learn &amp; grow. Safe • Creative • Joyful • Future-Ready.</p>
       <div class="hero-actions mt-6">
         <div class="hero-row">
           <button onclick="openPortal('parent')" class="grad-btn text-white px-6 py-3.5 rounded-full font-bold">Explore Programs →</button>
@@ -277,14 +277,17 @@
       </div>
       <p class="text-xs mt-2" id="rubyVoiceLabel">🎙️ Current Voice: Ruby Girl — Soft, kind, fun</p>
       <ul class="mt-4 space-y-2 text-sm font-medium"><li>✅ Teaches ALL subjects — Maths, English, Shona, Science</li><li>✅ Reads stories, sings counting songs, plays games</li><li>✅ Offline — download on Wi-Fi, learn with NO data</li><li>✅ <b>Calm Mode</b> for autism &amp; sensitive kids</li></ul>
+      <!-- FIXED: TALK TO RUBY FULL WIDTH, COUNTING+ABC SECOND ROW, PORTAL THIRD ROW -->
       <div id="rubyControls" class="ruby-actions mt-5">
         <div class="ruby-combo" role="group" aria-label="Talk To Ruby">
-          <button onclick="talkRuby()" class="talk-part grad-btn text-white" style="background:linear-gradient(90deg,var(--accent),var(--accent2),var(--accent3)); color:white;">🎙️ Talk To Ruby</button>
+          <button onclick="talkRuby()" class="talk-part talk-grad">🎙️ Talk To Ruby</button>
           <button id="muteBtn2" onclick="event.stopPropagation();toggleMute()" class="mute-part" title="Mute / Unmute Ruby" aria-label="Mute Ruby">🔊</button>
         </div>
-        <button onclick="rubyTeach('counting')" class="bg-white px-4 py-3 rounded-full font-bold shadow">🔢 Counting</button>
-        <button onclick="rubyTeach('abc')" class="bg-white px-4 py-3 rounded-full font-bold shadow">🔤 ABC</button>
-        <button onclick="openPortal('learner')" class="bg-purple-600 text-white px-4 py-3 rounded-full font-bold shadow">🎮 Try Ruby in Portal →</button>
+        <div class="ruby-row">
+          <button onclick="rubyTeach('counting')" class="bg-white rounded-full font-bold shadow">🔢 Counting</button>
+          <button onclick="rubyTeach('abc')" class="bg-white rounded-full font-bold shadow">🔤 ABC</button>
+        </div>
+        <button onclick="openPortal('learner')" class="ruby-full bg-purple-600 text-white px-4 py-3 rounded-full font-bold shadow">🎮 Try Ruby in Portal →</button>
       </div>
       <div id="rubyChat" class="mt-4 bg-white rounded-2xl p-4 text-sm hidden"><p class="font-bold">🤖 Ruby:</p><p id="rubyChatText">Hi little star!</p></div>
     </div>
