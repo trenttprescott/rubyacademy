@@ -15,6 +15,8 @@
   body{font-family:'Poppins',sans-serif; background:#FFF6FF; overflow-x:hidden; transition:all .6s ease; padding-bottom:90px;}
   h1,h2,h3{font-family:'Baloo 2',cursive;}
   section{scroll-margin-top:20px;}
+  /* GOLD STAR - USES ★ CHARACTER, NOT ✨ EMOJI, SO IT SHOWS GOLD ON ALL PHONES */
+  .gold-star{color:#FFB020; font-size:1.05em; line-height:1; text-shadow:0 0 8px rgba(255,176,32,.6);}
   .glass{background:rgba(255,255,255,.9); backdrop-filter:blur(16px); border:1px solid rgba(255,255,255,.9); box-shadow:0 20px 40px rgba(124,92,255,.15); transition:all .5s;}
   .grad-text{background:linear-gradient(90deg,var(--accent),var(--accent2),var(--accent3)); -webkit-background-clip:text; -webkit-text-fill-color:transparent;}
   .grad-btn{background:linear-gradient(90deg,var(--accent),var(--accent2),var(--accent3)); box-shadow:0 12px 30px var(--hero-glow); transition:.3s;}
@@ -42,23 +44,22 @@
   .nav-director{background:linear-gradient(135deg,#2D9CDB,#7C5CFF); color:white;}
   .nav-portal{background:linear-gradient(90deg,#FF2E7E,#FFD93D,#00D68F,#2D9CDB,#7C5CFF,#FF2E7E); background-size:300% 100%; color:white; padding:12px 20px; font-size:14px; font-weight:900; box-shadow:0 0 0 3px white, 0 10px 25px rgba(255,46,126,.5); animation:rainbow 3s linear infinite, bounceBtn 1.8s ease-in-out infinite; position:relative; white-space:nowrap; text-shadow:0 1px 3px rgba(0,0,0,.35);}
   .nav-portal:hover{transform:scale(1.1) rotate(-2deg);}
-  .nav-portal::after{content:"✨ NEW!"; position:absolute; top:-12px; right:-6px; background:#FFD93D; color:#2B2D5C; font-size:9px; padding:3px 7px; border-radius:999px; box-shadow:0 4px 10px rgba(0,0,0,.15); animation:wiggle 1.5s ease-in-out infinite;}
+  .nav-portal::after{content:"★ NEW!"; position:absolute; top:-12px; right:-6px; background:#FFD93D; color:#2B2D5C; font-size:9px; padding:3px 7px; border-radius:999px; box-shadow:0 4px 10px rgba(0,0,0,.15); animation:wiggle 1.5s ease-in-out infinite;}
   .enrol-btn{background:linear-gradient(90deg,#FF2E7E,#7C5CFF); color:white; padding:11px 18px; border-radius:999px; font-weight:900; font-size:13px; box-shadow:0 10px 20px rgba(255,46,126,.4); animation:bounceBtn 2.2s ease-in-out infinite; transition:.3s; display:inline-flex; align-items:center; gap:5px; white-space:nowrap;}
   @keyframes rainbow{0%{background-position:0% 50%}100%{background-position:300% 50%}}
   @keyframes bounceBtn{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
   @keyframes wiggle{0%,100%{transform:rotate(0deg)}25%{transform:rotate(-3deg)}75%{transform:rotate(3deg)}}
   #topBar{position:sticky; top:8px; z-index:50; padding-left:8px; padding-right:8px; padding-top:6px; transition:transform .35s ease, opacity .35s ease; overflow:visible;}
   #topBar.hide-top{transform:translateY(-120%); opacity:0; pointer-events:none;}
-  #topBar header{overflow:visible;}
-  /* MOBILE NAV - ALL TOGETHER, CENTRED, ORBIT CLOSE TO OTHERS */
-  .mobile-nav{display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:7px; width:100%; overflow:visible; padding-top:8px; padding-bottom:6px; padding-left:2px; padding-right:2px;}
+  #topBar header{overflow:visible !important;}
+  .mobile-nav{display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:7px; width:100%; overflow:visible !important; padding-top:10px; padding-bottom:8px; padding-left:2px; padding-right:12px;}
   .mobile-left{display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:7px; flex:0 1 auto;}
   .mobile-nav .m-btn{width:40px; height:40px; min-width:40px; min-height:40px; border-radius:50%; font-size:18px; line-height:1; display:flex; align-items:center; justify-content:center; padding:0; border:2px solid white; box-shadow:0 4px 10px rgba(0,0,0,.15); cursor:pointer; animation:circleBounce 2.4s ease-in-out infinite; transition:transform .2s; flex-shrink:0;}
   .mobile-nav .m-btn:active{transform:scale(.88);}
   .mobile-nav .m-btn:hover{transform:scale(1.15);}
   @keyframes circleBounce{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-4px) scale(1.06)}}
-  /* ORBIT BADGE - CLOSE TO OTHERS, BIGGER, NAVY+GOLD, WITH NEW TAG */
-  .orbit-wrap{flex-shrink:0; position:relative; padding-top:6px; padding-right:10px; margin-left:2px;}
+  /* ORBIT BADGE - CLOSE TO OTHERS, NEW TAG INSIDE EDGE SO IT SHOWS ON LITTLE PHONES TOO */
+  .orbit-wrap{flex-shrink:0; position:relative; padding-top:8px; padding-right:14px; padding-bottom:4px; margin-left:2px; overflow:visible !important;}
   .orbit-btn{width:66px; height:66px; min-width:66px; min-height:66px; border-radius:50%; position:relative; display:flex; align-items:center; justify-content:center; cursor:pointer; border:none; padding:0; background:#2B2D5C; box-shadow:0 0 0 3px #FFD93D, 0 10px 22px rgba(43,45,92,.45); animation:orbitBounce 2.2s ease-in-out infinite; flex-shrink:0; overflow:visible;}
   .orbit-btn:active{transform:scale(.92);}
   @keyframes orbitBounce{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-5px) scale(1.05)}}
@@ -67,7 +68,8 @@
   .orbit-svg text{font-family:'Poppins',sans-serif; font-size:10.5px; font-weight:900; letter-spacing:1.8px; fill:#FFD93D;}
   .orbit-center{position:absolute; width:36px; height:36px; border-radius:50%; background:white; display:flex; align-items:center; justify-content:center; overflow:hidden; box-shadow:0 4px 10px rgba(0,0,0,.25); border:2px solid #FFD93D; z-index:2;}
   .orbit-center img{width:100%; height:100%; object-fit:cover; display:block;}
-  .orbit-new{position:absolute; top:-4px; right:-6px; background:#FFD93D; color:#2B2D5C; font-size:8px; font-weight:900; letter-spacing:.3px; padding:3px 7px; border-radius:999px; box-shadow:0 3px 8px rgba(0,0,0,.3); border:2px solid white; z-index:5; animation:wiggle 1.5s ease-in-out infinite; white-space:nowrap; line-height:1.2;}
+  /* NEW TAG - INSIDE, NOT OFF-SCREEN, ALWAYS VISIBLE ON LITTLE PHONES */
+  .orbit-new{position:absolute; top:0; right:0; background:#FF2E7E; color:white; font-size:8px; font-weight:900; letter-spacing:.3px; padding:4px 7px; border-radius:999px; box-shadow:0 3px 8px rgba(0,0,0,.35); border:2px solid white; z-index:10; animation:wiggle 1.5s ease-in-out infinite; white-space:nowrap; line-height:1.2;}
   .hero-actions{display:flex; flex-wrap:wrap; gap:10px; align-items:stretch;}
   .hero-actions .hero-row{display:flex; gap:10px; width:100%;}
   .hero-actions .hero-row > *{flex:1;}
@@ -78,7 +80,7 @@
   .ruby-combo .mute-part.muted{background:#2B2D5C; color:white;}
   .ruby-combo .mute-part:active{transform:scale(.9);}
   .hero-portal-btn{background:linear-gradient(90deg,#FF2E7E,#FFD93D,#00D68F,#2D9CDB,#7C5CFF,#FF2E7E) !important; background-size:300% 100% !important; color:white !important; padding:14px 20px !important; font-size:15px !important; font-weight:900 !important; box-shadow:0 0 0 3px white, 0 12px 25px rgba(255,46,126,.5) !important; animation:rainbow 3s linear infinite, bounceBtn 1.8s ease-in-out infinite !important; position:relative !important; border:none !important; width:100% !important; display:flex !important; align-items:center !important; justify-content:center !important; gap:6px !important; border-radius:999px !important; text-shadow:0 1px 3px rgba(0,0,0,.35);}
-  .hero-portal-btn::after{content:"✨ NEW!"; position:absolute; top:-11px; right:12px; background:#FFD93D; color:#2B2D5C; font-size:9px; font-weight:900; padding:3px 7px; border-radius:999px; box-shadow:0 4px 10px rgba(0,0,0,.15); animation:wiggle 1.5s ease-in-out infinite;}
+  .hero-portal-btn::after{content:"★ NEW!"; position:absolute; top:-11px; right:12px; background:#FFD93D; color:#2B2D5C; font-size:9px; font-weight:900; padding:3px 7px; border-radius:999px; box-shadow:0 4px 10px rgba(0,0,0,.15); animation:wiggle 1.5s ease-in-out infinite;}
   .ruby-actions{display:flex; flex-wrap:wrap; gap:8px; width:100%;}
   .ruby-actions button{flex:1 1 auto; min-width:0; white-space:nowrap; justify-content:center;}
   .ruby-actions .ruby-combo{flex:1 1 200px;}
@@ -116,12 +118,14 @@
   body.calm-mode{background:#F5F1E8!important;}
   body.calm-mode .grad-btn{background:#A8C5B5!important; box-shadow:none!important;}
   @media(max-width:1024px){ .logo-img{width:42px;height:42px;} .enrol-btn{padding:8px 12px !important; font-size:11px !important;} }
-  @media(max-width:768px){ .hero-img-wrap{height:260px;} .ruby-img-wrap{height:230px;} h1{font-size:2.2rem !important; line-height:1.1 !important;} .wa-label{display:none;} #waPopup{padding:10px;} .wa-card{max-width:320px; max-height:76vh; border-radius:1rem;} .hero-actions{flex-direction:column;} .hero-actions .hero-row{flex-direction:column;} .hero-actions .hero-row > *{width:100%;} .ruby-combo .talk-part{padding:13px 10px; font-size:13.5px;} .hero-portal-btn{font-size:14px !important; padding:13px 16px !important;} .voice-row{display:grid !important; grid-template-columns:1fr 1fr; gap:8px;} .voice-row button{width:100%; padding:9px 4px !important; font-size:11px !important;} .ruby-actions button{padding:11px 8px !important; font-size:12.5px !important;} .wa-btn{width:54px;height:54px; bottom:16px; right:12px;} .wa-btn svg{width:28px;height:28px;} .mobile-nav .m-btn{width:38px;height:38px;min-width:38px;min-height:38px;font-size:17px;} .orbit-btn{width:60px;height:60px;min-width:60px;min-height:60px;} .orbit-center{width:32px;height:32px;} .orbit-svg text{font-size:10px; letter-spacing:1.5px;} .orbit-new{font-size:7.5px; padding:2px 6px; top:-5px; right:-7px;} }
+  @media(max-width:768px){ .hero-img-wrap{height:260px;} .ruby-img-wrap{height:230px;} h1{font-size:2.2rem !important; line-height:1.1 !important;} .wa-label{display:none;} #waPopup{padding:10px;} .wa-card{max-width:320px; max-height:76vh; border-radius:1rem;} .hero-actions{flex-direction:column;} .hero-actions .hero-row{flex-direction:column;} .hero-actions .hero-row > *{width:100%;} .ruby-combo .talk-part{padding:13px 10px; font-size:13.5px;} .hero-portal-btn{font-size:14px !important; padding:13px 16px !important;} .voice-row{display:grid !important; grid-template-columns:1fr 1fr; gap:8px;} .voice-row button{width:100%; padding:9px 4px !important; font-size:11px !important;} .ruby-actions button{padding:11px 8px !important; font-size:12.5px !important;} .wa-btn{width:54px;height:54px; bottom:16px; right:12px;} .wa-btn svg{width:28px;height:28px;} .mobile-nav .m-btn{width:38px;height:38px;min-width:38px;min-height:38px;font-size:17px;} .orbit-btn{width:60px;height:60px;min-width:60px;min-height:60px;} .orbit-center{width:32px;height:32px;} .orbit-svg text{font-size:10px; letter-spacing:1.5px;} .orbit-new{font-size:7.5px; padding:3px 6px; top:0; right:2px;} }
+  /* VERY SMALL PHONES - SHRINK EVERYTHING SO NEW TAG FITS AND NOTHING GETS CUT */
+  @media(max-width:380px){ .mobile-nav{gap:5px; padding-right:14px; padding-top:12px;} .mobile-left{gap:5px;} .mobile-nav .m-btn{width:34px;height:34px;min-width:34px;min-height:34px;font-size:15px;} .orbit-wrap{padding-top:10px; padding-right:12px;} .orbit-btn{width:54px;height:54px;min-width:54px;min-height:54px;} .orbit-center{width:28px;height:28px;} .orbit-svg text{font-size:9px; letter-spacing:1.2px;} .orbit-new{font-size:7px; padding:3px 5px; top:0; right:0;} .logo-img{width:38px;height:38px;} }
   @media(min-width:769px){ .hero-actions .hero-row{flex-direction:row;} }
 </style>
 </head>
 <body id="body" class="girl-mode">
-<div id="themeFlash">✨</div>
+<div id="themeFlash">★</div>
 <div id="toast" class="glass px-6 py-3 rounded-full font-bold shadow-2xl">✅ Done!</div>
 <div id="modal" onclick="closeModal(event)">
   <div class="modal-inner bg-white rounded-[2rem] p-8 max-w-md w-full" onclick="event.stopPropagation()">
@@ -136,7 +140,7 @@
       <div class="flex-1 min-w-0"><p class="font-bold leading-none text-sm">Ruby Academy</p><p class="text-[10px] text-green-200 mt-0.5">● Online • Replies quickly</p></div>
       <button onclick="closeWa()" class="w-7 h-7 rounded-full bg-white/20 flex items-center justify-center font-bold text-xs">✖️</button>
     </div>
-    <div class="p-2" style="background:#ECE5DD"><div class="bg-white rounded-xl rounded-tl-sm p-2.5 text-[13px] shadow max-w-[92%]"><p class="font-bold">👋 Hello! Welcome to Ruby Academy ☀️</p><p class="mt-0.5 text-gray-600 text-xs">Raising little lights to arise and shine ✨<br>How can we help you?</p><p class="text-[10px] text-gray-400 mt-1">Today • Zaka District</p></div></div>
+    <div class="p-2" style="background:#ECE5DD"><div class="bg-white rounded-xl rounded-tl-sm p-2.5 text-[13px] shadow max-w-[92%]"><p class="font-bold">👋 Hello! Welcome to Ruby Academy ☀️</p><p class="mt-0.5 text-gray-600 text-xs">Raising little lights to arise and shine <span class="gold-star">★</span><br>How can we help you?</p><p class="text-[10px] text-gray-400 mt-1">Today • Zaka District</p></div></div>
     <form class="p-3 flex flex-col gap-2" onsubmit="sendWaEnrol(event)">
       <p class="font-extrabold text-[13px]">📝 Enrolment Request</p>
       <input id="waParent" required placeholder="Parent / Guardian Name *" class="rounded-xl py-2 px-3 border bg-gray-50 text-sm">
@@ -146,7 +150,7 @@
       <textarea id="waMsg" rows="1" placeholder="Message (optional)..." class="rounded-xl py-2 px-3 border bg-gray-50 text-sm"></textarea>
       <button class="w-full py-2.5 rounded-full font-bold text-white flex items-center justify-center gap-2 text-sm" style="background:#25D366">Send on WhatsApp →</button>
       <div class="flex gap-2"><a href="tel:+263774296701" class="flex-1 text-center bg-gray-100 py-2.5 rounded-full font-bold text-xs">📞 Call Admin</a><button type="button" onclick="closeWa()" class="flex-1 bg-gray-100 py-2.5 rounded-full font-bold text-xs">Close</button></div>
-      <button type="button" onclick="closeWa();openPortal('parent')" class="w-full bg-purple-600 text-white py-2.5 rounded-full font-bold text-xs">✨ Or Enrol in Portal →</button>
+      <button type="button" onclick="closeWa();openPortal('parent')" class="w-full bg-purple-600 text-white py-2.5 rounded-full font-bold text-xs">★ Or Enrol in Portal →</button>
     </form>
   </div>
 </div>
@@ -159,7 +163,7 @@
     <div class="flex items-center justify-between gap-2">
       <a href="#" class="flex items-center gap-2 min-w-0" onclick="goHome();return false;">
         <img src="img/ruby-logo.png" class="logo-img" alt="Ruby Academy Logo">
-        <span class="min-w-0"><span class="block font-extrabold text-[14px] sm:text-lg leading-none truncate">RUBY ACADEMY</span><span class="block text-[9px] sm:text-[10px] font-bold tracking-widest" style="color:var(--accent)">ARISE AND SHINE ✨</span></span>
+        <span class="min-w-0"><span class="block font-extrabold text-[14px] sm:text-lg leading-none truncate">RUBY ACADEMY</span><span class="block text-[9px] sm:text-[10px] font-bold tracking-widest" style="color:var(--accent)">ARISE AND SHINE <span class="gold-star">★</span></span></span>
       </a>
       <div class="flex items-center gap-2 flex-shrink-0">
         <button onclick="toggleCalm()" id="calmBtn" class="hidden sm:block bg-green-100 px-3 py-2 rounded-full text-xs font-bold">🌿 Calm</button>
@@ -171,11 +175,10 @@
       <a href="#ruby" onclick="scrollToId('ruby');return false;" class="nav-btn nav-ruby">🤖 Ruby</a>
       <button onclick="openPortal('learner')" class="nav-btn nav-portal">🎮 Ruby Online School</button>
       <a href="#director" onclick="scrollToId('director');return false;" class="nav-btn nav-director">👨🏾‍💼 Director</a>
-      <button onclick="openPortal('parent')" class="nav-btn" style="background:#2B2D5C;color:white">✨ Enrol</button>
+      <button onclick="openPortal('parent')" class="nav-btn" style="background:#2B2D5C;color:white">★ Enrol</button>
       <button onclick="openPortal('teacher')" class="nav-btn" style="background:#2D9CDB;color:white">👩🏾‍🏫 Teacher Login</button>
       <button onclick="openPortal('parent')" class="nav-btn" style="background:#00D68F;color:white">👨‍👩‍👧 Parent Login</button>
     </nav>
-    <!-- MOBILE NAV - ALL TOGETHER, ORBIT CLOSE TO OTHERS, WITH NEW TAG -->
     <div class="lg:hidden mt-2 pt-2 border-t border-white/60">
       <div class="mobile-nav">
         <div class="mobile-left">
@@ -187,7 +190,6 @@
           <button onclick="openPortal('teacher')" class="m-btn" title="Teacher Login" aria-label="Teacher Login" style="background:#2D9CDB;color:white">👩🏾‍🏫</button>
           <button onclick="openPortal('parent')" class="m-btn" title="Parent Login" aria-label="Parent Login" style="background:#00D68F;color:white">👨‍👩‍👧</button>
         </div>
-        <!-- CLOSE TO OTHERS NOW + NEW TAG -->
         <div class="orbit-wrap">
           <button onclick="openPortal('learner')" class="orbit-btn" title="Ruby Online School - Tap to Enter" aria-label="Ruby Online School">
             <svg class="orbit-svg" viewBox="0 0 100 100" aria-hidden="true">
@@ -196,7 +198,7 @@
             </svg>
             <span class="orbit-center"><img src="img/ruby-logo.png" alt="Ruby" onerror="this.style.display='none'; this.parentElement.innerHTML='🎮';"></span>
           </button>
-          <span class="orbit-new">✨ NEW!</span>
+          <span class="orbit-new">★ NEW!</span>
         </div>
       </div>
     </div>
@@ -206,7 +208,7 @@
   <div class="max-w-6xl mx-auto grid lg:grid-cols-2 gap-8 lg:gap-10 items-center">
     <div class="text-center lg:text-left slide-in">
       <span class="glass inline-block px-4 py-2 rounded-full text-xs font-bold">📍 ZAKA DISTRICT • ECD A TO GRADE 2 • DIRECTOR: SIR SUNGAI NIXON</span>
-      <h1 class="text-5xl lg:text-6xl font-black leading-[1.05] mt-5" id="heroTitle">Raising Little Lights<br><span class="grad-text">To Arise and Shine</span> ✨</h1>
+      <h1 class="text-5xl lg:text-6xl font-black leading-[1.05] mt-5" id="heroTitle">Raising Little Lights<br><span class="grad-text">To Arise and Shine</span> <span class="gold-star">★</span></h1>
       <p class="text-base sm:text-lg text-gray-600 mt-4" id="heroDesc">A nurturing, futuristic kindergarten where curious minds play, learn &amp; grow. Safe • Creative • Joyful • Future-Ready.</p>
       <div class="hero-actions mt-6">
         <div class="hero-row">
@@ -223,7 +225,7 @@
         <button onclick="setGirlMode()" class="flex-1 sm:flex-none px-4 py-2.5 rounded-full text-xs font-bold text-white" style="background:#FF2E7E">🦋 GIRL WORLD</button>
         <button onclick="setAllMode()" class="bg-white px-4 py-2.5 rounded-full text-xs font-bold">🌈 All Kids</button>
       </div>
-      <p class="text-xs mt-3 text-gray-500" id="modeLabel">✨ You are in GIRL WORLD — Pink, Unicorns, Butterflies</p>
+      <p class="text-xs mt-3 text-gray-500" id="modeLabel">★ You are in GIRL WORLD — Pink, Unicorns, Butterflies</p>
       <div class="flex gap-2 mt-4 justify-center lg:justify-start flex-wrap">
         <button onclick="addStar()" class="glass px-4 py-2 rounded-full text-sm font-bold">⭐ Stars: <span id="starCount">128</span></button>
         <button onclick="playGame()" class="glass px-4 py-2 rounded-full text-sm font-bold">🎮 Play Game</button>
@@ -241,7 +243,7 @@
     </div>
   </div>
   <div id="programs" class="max-w-6xl mx-auto mt-14 pb-4">
-    <h2 class="text-3xl font-extrabold text-center" id="programsTitle">✨ Grade Levels ✨</h2>
+    <h2 class="text-3xl font-extrabold text-center" id="programsTitle">★ Grade Levels ★</h2>
     <div class="flex justify-center gap-2 mt-4 flex-wrap">
       <button onclick="filterPrograms('all')" class="bg-white px-4 py-2 rounded-full text-xs font-bold shadow">All</button>
       <button onclick="filterPrograms('play')" class="bg-white px-4 py-2 rounded-full text-xs font-bold shadow">🧩 Play</button>
@@ -314,7 +316,7 @@
 </section>
 <section id="enrol" class="max-w-6xl mx-auto px-4 pb-16">
   <div class="rounded-[2rem] p-6 sm:p-8 text-center text-white" style="background:linear-gradient(90deg,var(--accent),var(--accent2),var(--accent3))">
-    <h3 class="text-2xl sm:text-3xl font-extrabold">Enrol Your Little Light Today ✨</h3>
+    <h3 class="text-2xl sm:text-3xl font-extrabold">Enrol Your Little Light Today <span class="gold-star">★</span></h3>
     <p class="mt-2 text-sm sm:text-base">ECD A • ECD B • Grade 1 • Grade 2 — Limited Places in Zaka</p>
     <form class="max-w-md mx-auto mt-6 flex flex-col gap-3" onsubmit="submitEnrol(event)">
       <input id="parentName" required placeholder="Parent Name" class="rounded-full py-3 px-5 text-gray-800">
@@ -324,7 +326,7 @@
     </form>
     <p class="text-xs mt-3 opacity-80" id="enrolMsg"></p>
     <div class="flex gap-2 justify-center flex-wrap mt-2">
-      <button onclick="openPortal('parent')" class="bg-white px-6 py-2.5 rounded-full font-bold text-sm" style="color:var(--accent)">✨ Enrol in Portal →</button>
+      <button onclick="openPortal('parent')" class="bg-white px-6 py-2.5 rounded-full font-bold text-sm" style="color:var(--accent)">★ Enrol in Portal →</button>
       <button onclick="openWa()" class="bg-white/20 border border-white/40 px-6 py-2.5 rounded-full font-bold text-sm">Chat on WhatsApp Instead →</button>
     </div>
   </div>
@@ -358,9 +360,9 @@
   function toggleVoiceAssistant(on){ voiceOn=on; const b1=document.getElementById('muteBtn'), b2=document.getElementById('muteBtn2'); [b1,b2].forEach(function(b){ if(!b) return; b.textContent=on?'🔊':'🔇'; b.classList.toggle('muted',!on); }); updateAssistant(); showToast(on?'🎙️ Voice Assistant ON — Ruby can talk!':'🔇 Voice Assistant OFF — Ruby is quiet now'); if(!on && 'speechSynthesis' in window) speechSynthesis.cancel(); }
   function toggleStudyAssistant(on){ studyOn=on; updateAssistant(); showToast(on?'📚 Study Assistant ON — Ruby will teach!':'📚 Study Assistant OFF — Ruby will not teach'); }
   function updateAssistant(){ const controls=document.getElementById('rubyControls'), status=document.getElementById('assistantStatus'), hint=document.getElementById('assistantHint'); if(!voiceOn && !studyOn){ controls.classList.add('assistant-off'); status.textContent='● ASSISTANT OFF'; status.style.background='#FFE4E6'; status.style.color='#9F1239'; hint.textContent='❌ Both OFF — Ruby is sleeping. Turn a switch ON to wake her!'; } else if(!voiceOn){ controls.classList.remove('assistant-off'); status.textContent='● VOICE OFF • STUDY ON'; status.style.background='#FEF3C7'; status.style.color='#92400E'; hint.textContent='🔇 Voice OFF — Ruby will show text only, no talking. Study is still ON.'; } else if(!studyOn){ controls.classList.remove('assistant-off'); status.textContent='● VOICE ON • STUDY OFF'; status.style.background='#E0E7FF'; status.style.color='#3730A3'; hint.textContent='📚 Study OFF — Ruby can chat, but will not teach lessons.'; } else { controls.classList.remove('assistant-off'); status.textContent='● ASSISTANT ON'; status.style.background='#D6FFE9'; status.style.color='#065F46'; hint.textContent='✅ Both ON — Ruby is listening and ready to teach!'; } }
-  function setBoyMode(){ const b=document.body; b.classList.remove('girl-mode'); b.classList.add('boy-mode'); document.getElementById('heroTitle').innerHTML='Blast Off, Little Explorer!<br><span class="grad-text">To Arise and Shine</span> 🚀'; document.getElementById('heroDesc').textContent='Boy World: Space, Robots, Dinosaurs & Adventures!'; document.getElementById('modeLabel').textContent='🚀 You are in BOY WORLD — Blue, Space, Rockets, Dinosaurs'; document.getElementById('rubyTitle').textContent='Meet Ruby Boy 🤖 — Your Space Buddy'; document.getElementById('rubyDesc').textContent='Ruby Boy teaches with rockets, robots and dinosaur adventures!'; document.getElementById('programsTitle').textContent='🚀 Boy Programs 🚀'; document.getElementById('icon1').textContent='🦖'; document.getElementById('icon2').textContent='🤖'; document.getElementById('icon3').textContent='🚀'; document.getElementById('icon4').textContent='⚽'; document.getElementById('heroOverlay').textContent='🚀 BOY WORLD • SPACE • ROBOTS'; flash('🚀'); showToast('🚀 Welcome to BOY WORLD!'); if('speechSynthesis' in window && voiceOn){ let u=new SpeechSynthesisUtterance('Welcome to Boy World! Let us blast off and learn!'); u.rate=.9; speechSynthesis.speak(u);} }
-  function setGirlMode(){ const b=document.body; b.classList.remove('boy-mode'); b.classList.add('girl-mode'); document.getElementById('heroTitle').innerHTML='Shine Bright, Little Princess!<br><span class="grad-text">To Arise and Shine</span> 🦋'; document.getElementById('heroDesc').textContent='Girl World: Unicorns, Rainbows, Butterflies & Magic!'; document.getElementById('modeLabel').textContent='🦋 You are in GIRL WORLD — Pink, Unicorns, Rainbows, Butterflies'; document.getElementById('rubyTitle').textContent='Meet Ruby Girl 🦋 — Your Magic Friend'; document.getElementById('rubyDesc').textContent='Ruby Girl teaches with unicorns, rainbows and butterflies!'; document.getElementById('programsTitle').textContent='🦋 Girl Programs 🦋'; document.getElementById('icon1').textContent='🦋'; document.getElementById('icon2').textContent='🌸'; document.getElementById('icon3').textContent='🦄'; document.getElementById('icon4').textContent='🌈'; document.getElementById('heroOverlay').textContent='🦋 GIRL WORLD • UNICORNS • RAINBOWS'; flash('🦋'); showToast('🦋 Welcome to GIRL WORLD!'); if('speechSynthesis' in window && voiceOn){ let u=new SpeechSynthesisUtterance('Welcome to Girl World! Let us shine and learn together!'); u.rate=.9; speechSynthesis.speak(u);} }
-  function setAllMode(){ document.body.classList.remove('boy-mode','girl-mode'); document.getElementById('heroTitle').innerHTML='Raising Little Lights<br><span class="grad-text">To Arise and Shine</span> ✨'; document.getElementById('modeLabel').textContent='🌈 You are in ALL KIDS WORLD — Everyone shines together!'; showToast('🌈 Welcome to ALL KIDS WORLD!'); }
+  function setBoyMode(){ const b=document.body; b.classList.remove('girl-mode'); b.classList.add('boy-mode'); document.getElementById('heroTitle').innerHTML='Blast Off, Little Explorer!<br><span class="grad-text">To Arise and Shine</span> <span class="gold-star">★</span>'; document.getElementById('heroDesc').textContent='Boy World: Space, Robots, Dinosaurs & Adventures!'; document.getElementById('modeLabel').textContent='★ You are in BOY WORLD — Blue, Space, Rockets, Dinosaurs'; document.getElementById('rubyTitle').textContent='Meet Ruby Boy 🤖 — Your Space Buddy'; document.getElementById('rubyDesc').textContent='Ruby Boy teaches with rockets, robots and dinosaur adventures!'; document.getElementById('programsTitle').textContent='★ Boy Programs ★'; document.getElementById('icon1').textContent='🦖'; document.getElementById('icon2').textContent='🤖'; document.getElementById('icon3').textContent='🚀'; document.getElementById('icon4').textContent='⚽'; document.getElementById('heroOverlay').textContent='🚀 BOY WORLD • SPACE • ROBOTS'; flash('★'); showToast('🚀 Welcome to BOY WORLD!'); if('speechSynthesis' in window && voiceOn){ let u=new SpeechSynthesisUtterance('Welcome to Boy World! Let us blast off and learn!'); u.rate=.9; speechSynthesis.speak(u);} }
+  function setGirlMode(){ const b=document.body; b.classList.remove('boy-mode'); b.classList.add('girl-mode'); document.getElementById('heroTitle').innerHTML='Shine Bright, Little Princess!<br><span class="grad-text">To Arise and Shine</span> <span class="gold-star">★</span>'; document.getElementById('heroDesc').textContent='Girl World: Unicorns, Rainbows, Butterflies & Magic!'; document.getElementById('modeLabel').textContent='★ You are in GIRL WORLD — Pink, Unicorns, Rainbows, Butterflies'; document.getElementById('rubyTitle').textContent='Meet Ruby Girl 🦋 — Your Magic Friend'; document.getElementById('rubyDesc').textContent='Ruby Girl teaches with unicorns, rainbows and butterflies!'; document.getElementById('programsTitle').textContent='★ Girl Programs ★'; document.getElementById('icon1').textContent='🦋'; document.getElementById('icon2').textContent='🌸'; document.getElementById('icon3').textContent='🦄'; document.getElementById('icon4').textContent='🌈'; document.getElementById('heroOverlay').textContent='🦋 GIRL WORLD • UNICORNS • RAINBOWS'; flash('★'); showToast('🦋 Welcome to GIRL WORLD!'); if('speechSynthesis' in window && voiceOn){ let u=new SpeechSynthesisUtterance('Welcome to Girl World! Let us shine and learn together!'); u.rate=.9; speechSynthesis.speak(u);} }
+  function setAllMode(){ document.body.classList.remove('boy-mode','girl-mode'); document.getElementById('heroTitle').innerHTML='Raising Little Lights<br><span class="grad-text">To Arise and Shine</span> <span class="gold-star">★</span>'; document.getElementById('modeLabel').textContent='★ You are in ALL KIDS WORLD — Everyone shines together!'; showToast('🌈 Welcome to ALL KIDS WORLD!'); }
   function toggleCalm(){ calm=!calm; document.body.classList.toggle('calm-mode',calm); document.getElementById('calmBtn').textContent=calm?'🌿 Calm ON':'🌿 Calm'; showToast(calm?'🌿 Calm Mode ON — Soft, quiet, gentle':'🌿 Calm Mode OFF'); }
   function setRubyVoice(v){ rubyVoice=v; document.getElementById('rubyVoiceLabel').textContent=v==='girl'?'🎙️ Current Voice: Ruby Girl — Soft, kind, fun':'🎙️ Current Voice: Ruby Boy — Brave, fun, adventurous'; showToast(v==='girl'?'👧 Ruby Girl Voice ON':'👦 Ruby Boy Voice ON'); }
   function talkRuby(){ if(!voiceOn && !studyOn){ showToast('😴 Ruby is sleeping — Turn ON a switch!'); return; } if(!voiceOn){ const c=document.getElementById('rubyChat'); c.classList.remove('hidden'); document.getElementById('rubyChatText').textContent='Hi! Voice is OFF, so I will write only. Let us learn! (Tap 🔊 to turn sound ON)'; return; } const c=document.getElementById('rubyChat'); c.classList.remove('hidden'); c.classList.add('pop'); const msgs=rubyVoice==='girl'?['Hi little star! I am Ruby Girl! Let us count: 1, 2, 3... You are shining!','Well done! You are so smart! Let us learn ABC next!']:['Yo explorer! I am Ruby Boy! Let us blast off! 1, 2, 3... GO!','Awesome! You did it! High five! Let us do Maths like a hero!']; const m=msgs[Math.floor(Math.random()*msgs.length)]; document.getElementById('rubyChatText').textContent=m; if('speechSynthesis' in window){ let u=new SpeechSynthesisUtterance(m); u.rate=.9; u.pitch=rubyVoice==='girl'?1.3:.7; speechSynthesis.speak(u);} }
