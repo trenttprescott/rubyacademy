@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ruby Online School — Login</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800;900&family=Baloo+2:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{font-family:'Poppins',sans-serif;background:#7C5CFF;margin:0;overflow-x:hidden}
+h1,h2,h3{font-family:'Baloo 2',cursive}
+.world{position:fixed;inset:0;z-index:0;background:linear-gradient(180deg,#7C5CFF,#FF2E7E 30%,#FF8A3D 55%,#FFD93D 78%,#00D68F);background-size:100% 200%;animation:sky 14s ease infinite}
+@keyframes sky{0%,100%{background-position:0 0}50%{background-position:0 100%}}
+.cloud{position:absolute;background:#fff;border-radius:999px;opacity:.9;animation:drift 28s linear infinite}
+@keyframes drift{0%{transform:translateX(-180px)}100%{transform:translateX(110vw)}}
+.floaty{position:absolute;animation:floaty 4s ease-in-out infinite}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+.shell{position:relative;z-index:10;min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:8px;gap:16px}
+.hero{flex:1;max-width:460px;color:#fff;text-align:center;display:none}
+@media(min-width:900px){.hero{display:block}}
+.hero h1{font-size:52px;line-height:.95;text-shadow:0 6px 0 rgba(0,0,0,.15)}
+.login-card{width:100%;max-width:430px;max-height:calc(100dvh - 16px);overflow-y:auto;background:rgba(255,255,255,.97);border-radius:22px;box-shadow:0 20px 60px rgba(0,0,0,.35),0 0 0 4px rgba(255,255,255,.6);padding:14px 16px}
+.field{width:100%;background:#F8F7FF;border:1.5px solid #EDE9FE;border-radius:12px;padding:9px 12px;font-size:13px;outline:none}
+.field:focus{border-color:#7C5CFF;background:#fff}
+.grad-btn{background:linear-gradient(90deg,#FF2E7E,#7C5CFF);box-shadow:0 8px 20px rgba(255,46,126,.35)}
+.auth-tab.active{background:#2B2D5C!important;color:#fff!important}
+.role-btn.selected{border-color:#FFD93D!important;box-shadow:0 0 0 3px #FFD93D!important}
+.ruby-orb{width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#FF2E7E,#7C5CFF,#2D9CDB);display:flex;align-items:center;justify-content:center;font-size:30px;color:#fff;box-shadow:0 0 0 5px #FFE8A0}
+.tab-btn.active{background:#2B2D5C!important;color:#fff!important}
+.quiz-opt.correct{background:#D6FFE9!important;border:2px solid #00D68F!important}
+.quiz-opt.wrong{background:#FFE4E6!important;border:2px solid #FF2E7E!important}
+.live-dot{width:10px;height:10px;background:red;border-radius:50%;display:inline-block;animation:pulse 1s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,0,0,.5)}50%{box-shadow:0 0 0 7px rgba(255,0,0,0)}}
+</style>
+</head>
+<body>
+    <!-- LANDING PAGE - PARENTS SEE THIS FIRST -->
+<div id="landingPage" class="relative z-20">
+<style>
+.lp-wrap{max-width:1100px;margin:0 auto;padding:14px 14px 30px}
+.lp-hero{background:linear-gradient(135deg,#2B2D5C,#7C5CFF 55%,#FF2E7E);border-radius:24px;padding:22px 18px;color:#fff;overflow:hidden;position:relative}
+.lp-hero h1{font-size:34px;line-height:1.02}
+@media(min-width:768px){.lp-hero{padding:32px}.lp-hero h1{font-size:54px}}
+.lp-card{background:#fff;border-radius:18px;padding:16px;box-shadow:0 10px 30px rgba(0,0,0,.08)}
+.lp-pill{background:rgba(255,255,255,.18);padding:6px 10px;border-radius:999px;font-size:12px;font-weight:800}
+.lp-btn{background:linear-gradient(90deg,#FF2E7E,#7C5CFF);box-shadow:0 10px 22px rgba(255,46,126,.35)}
+.lp-btn:active{transform:scale(.97)}
+</style>
+<div class="lp-wrap">
+<!-- TOP BAR -->
+<div class="flex items-center justify-between gap-2">
+<div class="flex items-center gap-2"><img src="../img/ruby-logo.png" onerror="this.src='img/ruby-logo.png'" class="w-11 h-11 rounded-full object-cover" style="box-shadow:0 0 0 4px #FFE8A0"><div><p class="font-black leading-none text-white text-[18px]">RUBY ACADEMY</p><p class="text-[11px] text-white/80 font-bold">Arise and Shine ✨ • Zaka District</p></div></div>
+<div class="flex gap-2"><button onclick="goToLogin()" class="bg-white px-4 py-2 rounded-full font-bold text-xs shadow">🔐 Login</button><button onclick="goToSignup()" class="lp-btn text-white px-4 py-2 rounded-full font-bold text-xs">✨ Sign Up</button></div>
+</div>
+
+<!-- HERO -->
+<div class="lp-hero mt-4">
+<div class="grid md:grid-cols-2 gap-5 items-center">
+<div>
+<p class="lp-pill inline-block">✨ RUBY ONLINE SCHOOL • ECD A TO GRADE 2 • FULL ZIMBABWE CURRICULUM</p>
+<h1 class="font-black mt-3">Your Child Will<br><span style="color:#FFD93D">LEARN, PLAY</span><br>& SHINE! 🚀</h1>
+<p class="text-white/90 text-sm mt-3 leading-relaxed">Hi Parent! I'm <b>Ruby</b> — a kind teacher who teaches your child <b>word-for-word, slowly, with love</b> — just like in class. Counting, reading, Shona, Science, ICT, and more. From home, in Zaka or anywhere.</p>
+<div class="flex gap-2 mt-4 flex-wrap"><span class="lp-pill">📚 1000+ Lessons</span><span class="lp-pill">🤖 Ruby Voice Teacher</span><span class="lp-pill">🔴 Live Classes FREE</span><span class="lp-pill">💻 ICT Included</span></div>
+<div class="flex gap-2 mt-5 flex-wrap"><button onclick="goToSignup()" class="bg-white px-6 py-3.5 rounded-full font-extrabold text-sm shadow" style="color:#7C5CFF">🎓 Enrol My Child →</button><button onclick="goToLogin()" class="bg-black/20 px-5 py-3.5 rounded-full font-bold text-sm border border-white/40">🔐 I Have An Account</button></div>
+<p class="text-[11px] text-white/80 mt-3">✅ No account yet? Tap <b>Enrol My Child</b> — Parent signs up first, then child learns. • Director: Sir Sungai Nixon</p>
+</div>
+<div class="text-center">
+<div class="ruby-orb mx-auto !w-[110px] !h-[110px] !text-[56px]">🤖</div>
+<p class="font-extrabold mt-2">Hi! I'm Ruby! 🤖</p><p class="text-xs text-white/80">I help you study. I praise you. I never shout.</p>
+<div class="grid grid-cols-3 gap-2 mt-4 text-center"><div class="bg-white/15 rounded-2xl p-3"><p class="text-xl font-black">1000+</p><p class="text-[11px]">Lessons</p></div><div class="bg-white/15 rounded-2xl p-3"><p class="text-xl font-black">38</p><p class="text-[11px]">Chapters</p></div><div class="bg-white/15 rounded-2xl p-3"><p class="text-xl font-black">4</p><p class="text-[11px]">Classes</p></div></div>
+</div>
+</div>
+</div>
+
+<!-- WHY PARENTS TRUST -->
+<h2 class="text-2xl font-extrabold text-white mt-6">Why Parents Choose Ruby Academy 💛</h2>
+<div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 mt-3">
+<div class="lp-card"><p class="text-3xl">👩🏾‍🏫</p><p class="font-extrabold mt-1">Teaches Like In Class</p><p class="text-xs text-gray-500 mt-1">Greeting → Recap → Teach step-by-step → Activity → Quiz → Homework. Not just videos.</p></div>
+<div class="lp-card"><p class="text-3xl">🤖</p><p class="font-extrabold mt-1">Ruby Talks To Your Child</p><p class="text-xs text-gray-500 mt-1">Ruby Woman / Man voice. Reads lessons aloud. Repeats slowly if child struggles.</p></div>
+<div class="lp-card"><p class="text-3xl">👨‍👩‍👧</p><p class="font-extrabold mt-1">You See ONLY Your Child</p><p class="text-xs text-gray-500 mt-1">Parent dashboard shows YOUR child's progress, homework, stars. No other child.</p></div>
+<div class="lp-card"><p class="text-3xl">🔴</p><p class="font-extrabold mt-1">Live Classes FREE</p><p class="text-xs text-gray-500 mt-1">Join live class with Sir Sungai Nixon. Ask questions live. No extra cost.</p></div>
+</div>
+
+<!-- SUBJECTS -->
+<div class="lp-card mt-4">
+<h3 class="font-extrabold text-lg">📚 All Subjects — Full MoPSE Syllabus</h3>
+<p class="text-xs text-gray-500">ECD A • ECD B • Grade 1 • Grade 2 — Every chapter, every topic.</p>
+<div class="flex gap-2 mt-3 flex-wrap">
+<span class="bg-pink-100 px-3 py-1.5 rounded-full text-xs font-bold">🔤 English</span><span class="bg-orange-100 px-3 py-1.5 rounded-full text-xs font-bold">🇿🇼 ChiShona / Ndebele</span><span class="bg-blue-100 px-3 py-1.5 rounded-full text-xs font-bold">🔢 Maths</span><span class="bg-green-100 px-3 py-1.5 rounded-full text-xs font-bold">🔬 Science & Tech</span><span class="bg-purple-100 px-3 py-1.5 rounded-full text-xs font-bold">🏠 Social Science</span><span class="bg-yellow-100 px-3 py-1.5 rounded-full text-xs font-bold">🎨 Arts</span><span class="bg-cyan-100 px-3 py-1.5 rounded-full text-xs font-bold">⚽ PE & Health</span><span class="bg-indigo-100 px-3 py-1.5 rounded-full text-xs font-bold">💻 ICT — Computers</span><span class="bg-lime-100 px-3 py-1.5 rounded-full text-xs font-bold">🌱 Agriculture</span><span class="bg-rose-100 px-3 py-1.5 rounded-full text-xs font-bold">💛 Life Skills</span>
+</div>
+<p class="text-xs text-gray-500 mt-3">💻 <b>ICT is included:</b> Parts of computer, mouse, keyboard, typing, Paint, internet safety — from ECD A!</p>
+</div>
+
+<!-- HOW IT WORKS -->
+<h2 class="text-2xl font-extrabold text-white mt-6">How It Works — 3 Steps 👇</h2>
+<div class="grid md:grid-cols-3 gap-3 mt-3">
+<div class="lp-card text-center"><p class="text-4xl">1️⃣</p><p class="font-extrabold">Parent Signs Up</p><p class="text-xs text-gray-500 mt-1">Tap Enrol. Create Parent account + Child in 1 minute. Remember your password.</p></div>
+<div class="lp-card text-center"><p class="text-4xl">2️⃣</p><p class="font-extrabold">Child Learns</p><p class="text-xs text-gray-500 mt-1">Child logs in as Learner. Picks subject → chapter → lesson. Ruby teaches, child plays, earns stars ⭐</p></div>
+<div class="lp-card text-center"><p class="text-4xl">3️⃣</p><p class="font-extrabold">Parent Sees Progress</p><p class="text-xs text-gray-500 mt-1">Parent logs in. Sees lessons done, homework, stars. Messages teacher.</p></div>
+</div>
+
+<!-- DIRECTOR + ENROL -->
+<div class="grid md:grid-cols-2 gap-3 mt-4">
+<div class="lp-card flex gap-3 items-center"><span class="text-5xl">👨🏾‍💼</span><div><p class="font-extrabold">Director: Sir Sungai Nixon</p><p class="text-xs text-gray-500 mt-1">"Raising little lights to arise and shine."<br>Zaka District • Ruby Academy<br>📞 +263 77XXXXXX</p><button onclick="openWa()" class="bg-[#25D366] text-white px-4 py-2 rounded-full font-bold text-xs mt-2">💬 Chat on WhatsApp →</button></div></div>
+<div class="lp-card text-center" style="background:linear-gradient(135deg,#FF2E7E,#7C5CFF);color:#fff"><p class="font-extrabold text-xl">Ready to Enrol?</p><p class="text-xs opacity-90 mt-1">Join Ruby Academy today. Your child starts learning in 2 minutes.</p><button onclick="goToSignup()" class="bg-white px-6 py-3 rounded-full font-extrabold text-sm mt-3" style="color:#7C5CFF">🎓 Enrol My Child — FREE to Start →</button><p class="text-[11px] opacity-80 mt-2">Already have account? <button onclick="goToLogin()" class="underline font-bold">Login here</button></p></div>
+</div>
+
+<!-- FAQ -->
+<div class="lp-card mt-4"><h3 class="font-extrabold">❓ Parents Ask</h3>
+<p class="text-sm mt-2"><b>Q: My child is 3 years old, can they learn?</b><br><span class="text-gray-500 text-xs">Yes! ECD A is for ages 3-4. Ruby speaks slowly, with songs and pictures.</span></p>
+<p class="text-sm mt-3"><b>Q: Do I need a laptop?</b><br><span class="text-gray-500 text-xs">No. Phone is enough. Works on WhatsApp phone, tablet, or computer.</span></p>
+<p class="text-sm mt-3"><b>Q: Will I see my child's progress?</b><br><span class="text-gray-500 text-xs">Yes! Parent dashboard shows ONLY your child — lessons, homework, stars.</span></p>
+<p class="text-sm mt-3"><b>Q: Is it Zimbabwe curriculum?</b><br><span class="text-gray-500 text-xs">Yes! Full MoPSE Heritage-Based Curriculum, ECD A to Grade 2, including ICT.</span></p>
+</div>
+<p class="text-center text-white/80 text-xs mt-4 font-bold">RUBY ACADEMY • Zaka District • © 2026 • Virtue Creative Systems</p>
+</div>
+</div>
+<div class="world" id="worldBg">
+<div class="cloud" style="top:10%;left:0;width:110px;height:32px"></div>
+<div class="floaty" style="top:16%;left:8%;font-size:34px">🔤</div>
+<div class="floaty" style="top:14%;right:8%;font-size:34px">🔢</div>
+<div class="floaty" style="top:44%;left:3%;font-size:30px">💻</div>
+<div class="floaty" style="top:44%;right:3%;font-size:30px">🍎</div>
+</div>
+<div id="toast" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-[200] bg-white px-5 py-2.5 rounded-full font-bold shadow-2xl text-center max-w-[90%] text-sm opacity-0 pointer-events-none transition-all">✅</div>
+
+<!-- LOGIN -->
+<div class="shell" id="screen-login">
+<div class="hero">
+<div class="ruby-orb mx-auto !w-[96px] !h-[96px] !text-[48px]">🤖</div>
+<p class="mt-3 font-extrabold text-[11px]">✨ RUBY ACADEMY • ZAKA ✨</p>
+<h1>LEARN,<br><span style="color:#FFD93D">PLAY</span> &<br>SHINE! 🚀</h1>
+<p class="mt-3">Hi little light! I'm <b>Ruby</b>! I teach like your teacher in class — slowly, with Zimbabwe examples. ⭐</p>
+<div class="flex justify-center gap-2 mt-4 flex-wrap">
+<span class="bg-white/20 px-3 py-1.5 rounded-full text-xs font-bold">📚 1000+ Lessons</span>
+<span class="bg-white/20 px-3 py-1.5 rounded-full text-xs font-bold">💻 ICT</span>
+<span class="bg-white/20 px-3 py-1.5 rounded-full text-xs font-bold">🤖 Ruby Voice</span>
+</div>
+<p class="mt-4 text-xs font-bold">ECD A • ECD B • Grade 1 • Grade 2 • Full MoPSE</p>
+</div>
+
+<div class="login-card">
+<div class="flex items-center gap-3">
+<img src="../img/ruby-logo.png" onerror="this.src='img/ruby-logo.png'" class="w-11 h-11 rounded-full object-cover" style="box-shadow:0 0 0 4px #FFE8A0">
+<div><h1 class="text-[24px] font-black leading-none">RUBY ONLINE SCHOOL</h1><p class="text-[11px] text-gray-500 font-bold">Arise and Shine ✨</p></div>
+<div class="ml-auto flex gap-1"><button type="button" onclick="setBoy()" class="px-2.5 py-1.5 rounded-full text-[11px] font-bold text-white" style="background:#0066FF">🚀 Boy</button><button type="button" onclick="setGirl()" class="px-2.5 py-1.5 rounded-full text-[11px] font-bold text-white" style="background:#FF2E7E">🦋 Girl</button></div>
+</div>
+
+<div class="grid grid-cols-2 gap-1.5 bg-gray-100 p-1 rounded-full mt-3">
+<button type="button" id="auth-login-btn" onclick="setAuth('login')" class="auth-tab active py-2 rounded-full font-extrabold text-[13px] bg-white">🔐 Login</button>
+<button type="button" id="auth-signup-btn" onclick="setAuth('signup')" class="auth-tab py-2 rounded-full font-extrabold text-[13px] bg-white">✨ Sign Up</button>
+</div>
+<p id="authHint" class="text-center text-[11px] font-bold mt-2 text-purple-700">🔐 You are LOGGING IN</p>
+<p class="text-center font-extrabold text-[15px] mt-2">Who are you? 👇</p>
+<div class="grid grid-cols-3 gap-2 mt-2">
+<button type="button" id="role-learner" onclick="pickRole('learner')" class="role-btn selected rounded-xl p-2 text-center border-2 bg-orange-100"><span class="text-2xl block">🧒</span><span class="block font-extrabold text-[13px]">Learner</span></button>
+<button type="button" id="role-teacher" onclick="pickRole('teacher')" class="role-btn rounded-xl p-2 text-center border-2 bg-blue-100"><span class="text-2xl block">👩🏾‍🏫</span><span class="block font-extrabold text-[13px]">Teacher</span></button>
+<button type="button" id="role-parent" onclick="pickRole('parent')" class="role-btn rounded-xl p-2 text-center border-2 bg-green-100"><span class="text-2xl block">👨‍👩‍👧</span><span class="block font-extrabold text-[13px]">Parent</span></button>
+</div>
+
+<div id="login-learner" class="login-form mt-3">
+<p class="font-bold text-[13px]">🧒 Learner <span class="authLabel">Login</span></p>
+<input id="learnerName" placeholder="Learner Name e.g. Amy" class="field mt-2">
+<div class="grid grid-cols-2 gap-1.5 mt-1.5"><select id="learnerClassInput" class="field"><option>ECD A</option><option>ECD B</option><option>Grade 1</option><option>Grade 2</option></select><input id="learnerPass" type="password" placeholder="Password" class="field"></div>
+<input id="learnerCode" placeholder="Learner Code (optional)" class="field mt-1.5">
+<button type="button" id="learnerMainBtn" onclick="loginAs('learner')" class="grad-btn text-white w-full py-2.5 rounded-full font-bold text-[13px] mt-2">🔐 Login to My Learner Zone →</button>
+<p class="text-[11px] text-gray-400 text-center mt-1">No account? Tap ✨ Sign Up above.</p>
+</div>
+
+<div id="login-teacher" class="login-form hidden mt-3">
+<p class="font-bold text-[13px]">👩🏾‍🏫 Teacher <span class="authLabel">Login</span></p>
+<input id="teacherName" placeholder="Teacher Name" class="field mt-2">
+<input id="teacherPass" type="password" placeholder="Teacher Password" class="field mt-1.5">
+<div id="teacherCodeWrap" class="hidden"><input id="teacherCode" placeholder="Director Code: RUBY-TEACHER" class="field mt-1.5"></div>
+<button type="button" id="teacherMainBtn" onclick="loginAs('teacher')" class="w-full py-2.5 rounded-full font-bold text-[13px] mt-2 text-white" style="background:#2D9CDB">🔐 Login to Teacher Dashboard →</button>
+<p class="text-[11px] text-gray-400 text-center mt-1"></b></p>
+</div>
+
+<div id="login-parent" class="login-form hidden mt-3">
+<p class="font-bold text-[13px]">👨‍👩‍👧 Parent <span class="authLabel">Login</span></p>
+<input id="parentName" placeholder="Parent Name e.g. Mai Amy" class="field mt-2">
+<input id="parentPass" type="password" placeholder="Password" class="field mt-1.5">
+<div id="parentChildWrap" class="hidden"><input id="parentChildName" placeholder="Child Name e.g. Amy" class="field mt-1.5"><select id="parentChildClass" class="field mt-1.5"><option>ECD A</option><option>ECD B</option><option>Grade 1</option><option>Grade 2</option></select></div>
+<div id="parentChildSelectWrap"><select id="parentChildInput" class="field mt-1.5"><option value="Amy">My Child: Amy — ECD B</option><option value="Tadiwa">My Child: Tadiwa — Grade 1</option></select></div>
+<button type="button" id="parentMainBtn" onclick="loginAs('parent')" class="w-full py-2.5 rounded-full font-bold text-[13px] mt-2 text-white" style="background:#00D68F">🔐 Login to My Child's Dashboard →</button>
+</div>
+
+<div class="flex gap-1.5 mt-3">
+<button type="button" onclick="openWa()" class="flex-1 bg-[#25D366] text-white py-2.5 rounded-full font-bold text-[12px]">💬 WhatsApp Help</button>
+<button type="button" onclick="toggleCalm()" class="bg-green-100 px-3 py-2.5 rounded-full font-bold text-[12px]">🌿 Calm</button>
+</div>
+<p class="text-[11px] text-gray-400 text-center mt-1.5">Director: Sir Sungai Nixon</p>
+</div>
+</div>
+<!-- APP BAR - AFTER LOGIN -->
+<div id="appBar" class="hidden sticky top-2 z-50 px-2">
+<header class="bg-white/95 rounded-[1.1rem] px-3 py-2 max-w-6xl mx-auto w-full shadow-lg">
+<div class="flex items-center justify-between gap-2">
+<div class="flex items-center gap-2"><img src="../img/ruby-logo.png" onerror="this.src='img/ruby-logo.png'" class="w-10 h-10 rounded-full object-cover"><div><p class="font-extrabold text-[13px]" id="appBarTitle">RUBY ONLINE SCHOOL</p><p class="text-[10px] font-bold" id="appBarSub">Logged in</p></div></div>
+<div class="flex gap-2"><span class="hidden sm:inline-block bg-green-100 px-3 py-1 rounded-full text-[11px] font-extrabold">✅ LOGGED IN</span><button onclick="logout()" class="bg-gray-900 text-white px-4 py-2 rounded-full font-bold text-xs">Logout ↩️</button></div>
+</div><nav id="roleNav" class="mt-2 pt-2 border-t flex gap-2 flex-wrap"></nav>
+</header></div>
+
+<!-- LEARNER DASHBOARD -->
+<div id="screen-learner" class="hidden max-w-6xl mx-auto px-4 pt-4 pb-20 relative z-10">
+<h2 class="text-2xl font-extrabold text-white">🎮 My Learning Zone</h2>
+<p class="text-sm text-white/90">Hi <b id="learnerGreet">Amy</b>! <b id="learnerGreetClass">ECD B</b> • Full Zimbabwe Curriculum • <span id="totalLessonsLabel">1000+ lessons</span></p>
+<div class="bg-white rounded-2xl p-4 mt-4 shadow"><div class="flex justify-between text-xs font-bold"><span>📚 <span id="progressText">0 lessons</span> • <span id="progressPct">0%</span></span><span>⭐ <span id="starCountTop">128</span> • 🏆 <span id="levelLabel">Level 1</span></span></div><div class="w-full bg-gray-200 rounded-full h-3 mt-2 overflow-hidden"><div id="progressBar" class="h-3 rounded-full" style="width:2%;background:linear-gradient(90deg,#FF2E7E,#7C5CFF)"></div></div></div>
+<div class="flex gap-2 mt-4 flex-wrap">
+<button onclick="showLearnerTab('lessons')" id="tab-lessons" class="tab-btn active bg-white px-4 py-2 rounded-full text-xs font-bold shadow">📚 My Lessons</button>
+<button onclick="showLearnerTab('games')" id="tab-games" class="tab-btn bg-white px-4 py-2 rounded-full text-xs font-bold shadow">🎮 Games</button>
+<button onclick="showLearnerTab('ruby')" id="tab-ruby" class="tab-btn bg-white px-4 py-2 rounded-full text-xs font-bold shadow">🤖 Ruby</button>
+<button onclick="showLearnerTab('live')" id="tab-live" class="tab-btn bg-white px-4 py-2 rounded-full text-xs font-bold shadow"><span class="live-dot"></span> Live</button>
+</div>
+<div id="learner-lessons" class="learner-tab">
+<div class="flex gap-2 mt-4 flex-wrap">
+<button onclick="filterSubject('all',this)" class="tab-btn active bg-white px-4 py-2 rounded-full text-xs font-bold shadow">All</button>
+<button onclick="filterSubject('lang',this)" class="tab-btn bg-white px-4 py-2 rounded-full text-xs font-bold shadow">🔤 Language</button>
+<button onclick="filterSubject('maths',this)" class="tab-btn bg-white px-4 py-2 rounded-full text-xs font-bold shadow">🔢 Maths</button>
+<button onclick="filterSubject('science',this)" class="tab-btn bg-white px-4 py-2 rounded-full text-xs font-bold shadow">🔬 Science</button>
+<button onclick="filterSubject('social',this)" class="tab-btn bg-white px-4 py-2 rounded-full text-xs font-bold shadow">🏠 Social</button>
+<button onclick="filterSubject('creative',this)" class="tab-btn bg-white px-4 py-2 rounded-full text-xs font-bold shadow">🎨 Arts/PE</button>
+<button onclick="filterSubject('ict',this)" class="tab-btn bg-white px-4 py-2 rounded-full text-xs font-bold shadow">💻 ICT</button>
+<button onclick="filterSubject('agri',this)" class="tab-btn bg-white px-4 py-2 rounded-full text-xs font-bold shadow">🌱 Agri</button>
+</div>
+<div class="bg-white rounded-2xl p-4 mt-4 shadow"><p class="font-bold text-sm">📖 How to learn like in class:</p><p class="text-xs text-gray-500">1. Tap Subject → 2. Tap Chapter → 3. Tap Lesson → Ruby teaches step-by-step → 4. Activity → 5. Quiz → 6. Stars ⭐</p>
+<input id="searchLesson" oninput="searchLessons(this.value)" placeholder="🔍 Search any topic e.g. Maize, Computer, Counting, Shona..." class="field mt-2">
+<button onclick="continueLesson()" class="bg-purple-600 text-white px-4 py-2 rounded-full font-bold text-xs mt-2">▶️ Continue Where I Stopped</button></div>
+<div id="searchResults" class="hidden mt-4 bg-white rounded-2xl p-4 shadow"></div>
+<div id="subjectsGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-4"></div>
+<div id="chaptersWrap" class="hidden mt-6 bg-white rounded-2xl p-4 shadow"><h3 id="chaptersTitle" class="text-xl font-extrabold">Chapters</h3><div id="chaptersList" class="space-y-3 mt-4"></div></div>
+<div id="lessonsListWrap" class="hidden mt-4 bg-white rounded-2xl p-4 shadow"><h3 id="lessonsListTitle" class="text-xl font-extrabold">Lessons</h3><div id="lessonsList" class="space-y-3 mt-4"></div></div>
+</div>
+<div id="learner-games" class="learner-tab hidden">
+<h3 class="text-2xl font-extrabold mt-5 text-white">🎮 Games</h3>
+<div class="grid sm:grid-cols-2 gap-4 mt-4">
+<button onclick="playGame('counting')" class="bg-white rounded-[1.5rem] p-5 text-center shadow"><span class="text-5xl block">🍎</span><b>Counting Apples</b><br><span class="bg-green-500 text-white px-4 py-2 rounded-full font-bold text-xs">Play →</span></button>
+<button onclick="playGame('abc')" class="bg-white rounded-[1.5rem] p-5 text-center shadow"><span class="text-5xl block">🔤</span><b>ABC Pop</b><br><span class="bg-pink-500 text-white px-4 py-2 rounded-full font-bold text-xs">Play →</span></button>
+<button onclick="playGame('ict')" class="bg-white rounded-[1.5rem] p-5 text-center shadow"><span class="text-5xl block">💻</span><b>ICT - Computer Parts</b><br><span class="bg-purple-500 text-white px-4 py-2 rounded-full font-bold text-xs">Play →</span></button>
+<button onclick="playGame('shapes')" class="bg-white rounded-[1.5rem] p-5 text-center shadow"><span class="text-5xl block">🔷</span><b>Shape Hunter</b><br><span class="bg-blue-500 text-white px-4 py-2 rounded-full font-bold text-xs">Play →</span></button>
+</div>
+<button onclick="openDraw()" class="w-full mt-4 bg-white rounded-2xl p-4 font-bold text-sm shadow">🎨 Draw & Learn →</button>
+<div id="gameArea" class="hidden bg-white rounded-[1.5rem] p-6 mt-4 text-center"></div>
+<div id="drawArea" class="hidden bg-white rounded-[1.5rem] p-6 mt-4 text-center"><h3 class="text-xl font-extrabold">🎨 Draw letter A</h3><canvas id="drawCanvas" width="280" height="180" class="mx-auto bg-white border-2 border-dashed rounded-2xl mt-3" style="touch-action:none"></canvas><div class="flex gap-2 justify-center mt-3"><button onclick="clearDraw()" class="bg-gray-100 px-4 py-2 rounded-full font-bold text-xs">Clear 🧹</button><button onclick="checkDraw()" class="grad-btn text-white px-4 py-2 rounded-full font-bold text-xs">Check ✅</button></div><p id="drawMsg" class="text-sm mt-2"></p></div>
+</div>
+<div id="learner-ruby" class="learner-tab hidden">
+<div class="bg-white rounded-[2rem] p-6 mt-5 shadow">
+<div class="flex items-center gap-4"><div id="rubyOrb" class="ruby-orb">🤖</div><div><h2 class="text-2xl font-extrabold">Meet Ruby 🤖</h2><span id="assistantStatus" class="text-xs font-bold px-3 py-1 rounded-full" style="background:#D6FFE9">● ASSISTANT ON</span></div></div>
+<div class="flex gap-2 mt-4 flex-wrap"><button onclick="setRubyVoice('woman')" class="px-4 py-2 rounded-full text-xs font-bold bg-pink-500 text-white">👩 Woman</button><button onclick="setRubyVoice('man')" class="px-4 py-2 rounded-full text-xs font-bold bg-blue-600 text-white">👨 Man</button></div>
+<p class="text-xs mt-2" id="rubyVoiceLabel">🎙️ Ruby Woman</p>
+<div class="flex gap-2 mt-4 flex-wrap"><button onclick="talkRuby()" class="grad-btn text-white px-5 py-3 rounded-full font-bold text-sm">🎙️ Talk To Ruby</button><button onclick="rubyTeach('counting')" class="bg-white border px-4 py-3 rounded-full font-bold text-sm">🔢 Counting</button><button onclick="rubyTeach('abc')" class="bg-white border px-4 py-3 rounded-full font-bold text-sm">🔤 ABC</button><button onclick="rubyTeach('shona')" class="bg-white border px-4 py-3 rounded-full font-bold text-sm">🇿🇼 Shona</button></div>
+<div id="rubyChat" class="mt-4 bg-gray-50 rounded-2xl p-4 text-sm hidden"><p class="font-bold">🤖 Ruby:</p><p id="rubyChatText">Hi!</p><button onclick="speakRuby()" class="mt-2 bg-white border px-3 py-1.5 rounded-full font-bold text-xs">🔊 Hear Again</button></div>
+<div class="mt-4 flex gap-2 flex-wrap"><button onclick="rubyTopic('Numbers 1-10')" class="bg-white border px-3 py-1.5 rounded-full text-xs font-bold shadow">Numbers 1-10</button><button onclick="rubyTopic('Computer')" class="bg-white border px-3 py-1.5 rounded-full text-xs font-bold shadow">Computer</button><button onclick="rubyTopic('Maize')" class="bg-white border px-3 py-1.5 rounded-full text-xs font-bold shadow">Maize</button><button onclick="rubyStory()" class="bg-purple-100 px-3 py-1.5 rounded-full text-xs font-bold">📖 Bedtime Story</button></div>
+</div></div>
+<div id="learner-live" class="learner-tab hidden">
+<div class="rounded-[1.5rem] p-6 mt-5 text-white text-center" style="background:linear-gradient(90deg,#2B2D5C,#7C5CFF)"><p class="text-xs font-bold bg-white/20 inline-block px-3 py-1 rounded-full"><span class="live-dot"></span> LIVE 10:00 AM FREE</p><h3 class="text-2xl font-extrabold mt-2">Live: Counting to 20 🍎</h3><p class="text-white/80 text-sm">Sir Sungai Nixon • <span id="liveClassName">ECD B</span></p><button onclick="joinLiveAsStudent()" class="bg-white px-6 py-3 rounded-full font-bold mt-3" style="color:#7C5CFF">▶️ Join Live — FREE</button></div>
+<div id="studentLiveBox" class="hidden mt-4"><iframe id="studentJitsi" class="w-full h-[420px] rounded-2xl border bg-white" allow="camera; microphone; fullscreen"></iframe><button onclick="leaveLiveStudent()" class="bg-red-500 text-white px-5 py-2 rounded-full font-bold text-sm mt-3">⏹️ Leave</button></div>
+</div></div>
+
+<!-- TEACHER -->
+<div id="screen-teacher" class="hidden max-w-6xl mx-auto px-4 pt-4 pb-20 relative z-10">
+<div class="rounded-[2rem] p-6 text-white" style="background:linear-gradient(90deg,#2B2D5C,#7C5CFF)"><h2 class="text-3xl font-extrabold">👩🏾‍🏫 Teacher Dashboard</h2><p class="text-white/80 text-sm">Welcome, <b id="teacherGreet">Sir Sungai Nixon</b> • Full MoPSE • ECD A to Grade 2</p><div class="grid grid-cols-3 gap-3 mt-5 text-center"><div class="bg-white/20 rounded-2xl p-3"><p class="text-2xl font-black">24</p><p class="text-xs">Learners</p></div><div class="bg-white/20 rounded-2xl p-3"><p class="text-2xl font-black" id="lessonCount">1000+</p><p class="text-xs">Lessons</p></div><div class="bg-white/20 rounded-2xl p-3"><p class="text-2xl font-black">98%</p><p class="text-xs">Happy</p></div></div></div>
+<div class="bg-white rounded-[2rem] p-6 mt-5 shadow"><h3 class="text-2xl font-extrabold">🔴 Live Class — FREE</h3><div class="flex gap-2 mt-3 flex-wrap"><input id="liveRoom" value="ruby-academy-ecdb-counting" class="flex-1 min-w-[200px] bg-gray-50 border rounded-full px-4 py-3 text-sm"><button onclick="startLive()" class="grad-btn text-white px-6 py-3 rounded-full font-bold text-sm">▶️ Start Live</button></div><div id="liveBox" class="hidden mt-4"><iframe id="jitsiFrame" class="w-full h-[420px] rounded-2xl border" allow="camera; microphone; fullscreen"></iframe><button onclick="stopLive()" class="bg-red-500 text-white px-5 py-2 rounded-full font-bold text-sm mt-3">⏹️ End</button></div></div>
+<div class="grid md:grid-cols-2 gap-5 mt-5">
+<div class="bg-white rounded-[2rem] p-6 shadow"><h3 class="text-xl font-extrabold">📝 Post Lesson</h3><input id="lessonTitle" placeholder="Lesson Title" class="field mt-3"><select id="lessonClass" class="field mt-2"><option>ECD A</option><option>ECD B</option><option>Grade 1</option><option>Grade 2</option></select><button onclick="postLesson()" class="grad-btn text-white w-full py-3 rounded-full font-bold text-sm mt-3">📤 Post →</button><div id="postedLessons" class="mt-3 space-y-2 text-sm"></div></div>
+<div class="bg-white rounded-[2rem] p-6 shadow"><h3 class="text-xl font-extrabold">📚 Upload Assignment</h3><input id="assignTitle" placeholder="Assignment" class="field mt-3"><input id="assignVideo" placeholder="YouTube Link" class="field mt-2"><button onclick="postAssignment()" class="w-full py-3 rounded-full font-bold text-sm mt-3 text-white" style="background:#2D9CDB">📤 Upload →</button><div id="postedAssign" class="mt-3 space-y-2 text-sm"></div></div>
+</div>
+<div class="bg-white rounded-[2rem] p-6 mt-5 shadow"><h3 class="text-xl font-extrabold">📖 Full Syllabus — Teacher View</h3><div id="teacherSyllabus" class="mt-3 space-y-2"></div></div>
+</div>
+
+<!-- PARENT -->
+<div id="screen-parent" class="hidden max-w-6xl mx-auto px-4 pt-4 pb-20 relative z-10">
+<div class="bg-white rounded-[2rem] p-6 shadow"><h2 class="text-3xl font-extrabold">👨‍👩‍👧 Parent Dashboard</h2><p class="text-sm text-gray-500">Hi <b id="parentGreet">Mai Amy</b> — You see ONLY <b id="parentChildName">Amy</b>.</p><div id="childCard" class="mt-5"></div><div class="mt-4"><p class="font-bold text-sm">📚 Lessons Completed:</p><div id="childLessonsDone" class="flex gap-2 mt-2 flex-wrap"></div></div><h3 class="text-xl font-extrabold mt-6">📚 Homework</h3><div id="parentHomework" class="space-y-3 mt-3"></div><div class="bg-green-50 border rounded-2xl p-4 mt-5"><p class="font-bold">💬 Message Teacher</p><input id="parentMsg" placeholder="Type message..." class="field mt-2 bg-white"><button onclick="sendParentMsg()" class="bg-green-500 text-white px-5 py-2.5 rounded-full font-bold text-sm mt-2">Send →</button><p id="parentMsgDone" class="text-sm mt-2 hidden">✅ Sent!</p></div></div>
+</div>
+
+<!-- LESSON PLAYER -->
+<div id="lessonModal" class="fixed inset-0 z-[120] bg-black/60 flex items-center justify-center p-3 hidden">
+<div class="bg-white rounded-[1.5rem] w-full max-w-3xl max-h-[92vh] overflow-y-auto">
+<div class="sticky top-0 bg-white p-4 flex justify-between border-b"><div><p id="lessonModalClass" class="text-[11px] font-bold text-purple-600">ECD B</p><h3 id="lessonModalTitle" class="text-xl font-extrabold">Lesson</h3><p id="lessonModalChapter" class="text-xs text-gray-500"></p></div><button onclick="closeLessonModal()" class="w-9 h-9 rounded-full bg-gray-100 font-bold">✖️</button></div>
+<div class="p-4">
+<img id="lessonModalImg" src="https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?w=800&q=80" class="w-full h-[180px] object-cover rounded-xl">
+<div class="flex gap-2 mt-3 flex-wrap"><span id="lessonModalObj" class="bg-purple-100 px-3 py-1 rounded-full text-xs font-bold">Objective</span><span class="bg-green-100 px-3 py-1 rounded-full text-xs font-bold">⭐ 5 stars</span><span id="lessonModalWords" class="bg-yellow-100 px-3 py-1 rounded-full text-xs font-bold">New Words</span></div>
+<div class="mt-4 bg-pink-50 rounded-2xl p-4 flex gap-3"><div id="lessonRubyOrb" class="ruby-orb !w-14 !h-14 !text-2xl flex-shrink-0">🤖</div><div><p class="font-bold">👩🏾‍🏫 Teacher Ruby says:</p><p id="lessonRubyText" class="text-sm text-gray-700 mt-1"></p><div class="flex gap-2 mt-2"><button onclick="speakLesson()" class="bg-gray-900 text-white px-4 py-2 rounded-full font-bold text-xs">🔊 Hear Again</button><button onclick="speakSlow()" class="bg-white border px-4 py-2 rounded-full font-bold text-xs">🐢 Slower</button></div></div></div>
+<div class="mt-5"><p class="font-extrabold">📋 Lesson Plan — Like In Class</p><div id="lessonPlan" class="mt-3 space-y-3"></div></div>
+<div class="mt-5"><h4 class="font-extrabold">📖 I Teach You — Step by Step</h4><div id="lessonSteps" class="space-y-3 mt-3"></div></div>
+<div class="bg-blue-50 rounded-2xl p-4 mt-5"><p class="font-bold">💬 Teacher Asks You</p><p id="lessonQuestions" class="text-sm mt-1"></p></div>
+<div class="bg-yellow-50 rounded-2xl p-4 mt-3"><p class="font-bold">✋ Activity</p><p id="lessonActivity" class="text-sm mt-1"></p></div>
+<div class="bg-green-50 rounded-2xl p-4 mt-3"><p class="font-bold">🏠 Homework</p><p id="lessonHomework" class="text-sm mt-1"></p></div>
+<h4 class="font-extrabold mt-5">📝 Quiz</h4><div id="lessonQuiz" class="space-y-3 mt-3"></div><p id="lessonQuizMsg" class="text-sm font-bold mt-2"></p>
+<div class="flex gap-2 mt-5"><button onclick="completeLesson()" id="completeBtn" class="grad-btn text-white px-6 py-3 rounded-full font-bold text-sm flex-1">✅ I Finished! Give Me Stars ⭐</button><button onclick="closeLessonModal()" class="bg-gray-100 px-5 py-3 rounded-full font-bold text-sm">Later</button></div>
+<div class="flex gap-2 mt-3"><button onclick="prevLesson()" class="bg-white border px-4 py-2 rounded-full font-bold text-xs flex-1">← Previous</button><button onclick="nextLesson()" class="bg-white border px-4 py-2 rounded-full font-bold text-xs flex-1">Next →</button></div>
+</div></div></div>
+
+<div id="waPopup" class="fixed inset-0 z-[115] bg-black/55 flex items-center justify-center p-4 hidden">
+<div class="bg-white rounded-[1.5rem] w-full max-w-[420px]"><div class="p-4 flex gap-3 text-white" style="background:#075E54"><div class="flex-1"><p class="font-bold">Ruby Academy</p></div><button onclick="closeWa()" class="w-9 h-9 rounded-full bg-white/20 font-bold">✖️</button></div>
+<form class="p-4 flex flex-col gap-3" onsubmit="sendWaEnrol(event)"><input id="waParent" required placeholder="Parent Name *" class="field"><input id="waChild" required placeholder="Child Name + Age *" class="field"><select id="waClass" class="field"><option>ECD A</option><option>ECD B</option><option>Grade 1</option><option>Grade 2</option></select><input id="waPhone" placeholder="Your Phone" class="field"><button class="w-full py-3 rounded-full font-bold text-white" style="background:#25D366">Send on WhatsApp →</button><button type="button" onclick="closeWa()" class="bg-gray-100 py-3 rounded-full font-bold text-sm">Close</button></form></div></div>
+
+<footer class="text-center py-4 px-4 text-white mx-4 rounded-[1.5rem] mb-4 relative z-10" style="background:rgba(43,45,92,.95)"><p class="font-bold">RUBY ONLINE SCHOOL — Arise and Shine</p><p class="text-xs text-gray-300">Zaka • Sir Sungai Nixon • © 2026 Ruby Academy</p></footer>
+<script>
+// ===== SYLLABUS - COMPACT FORMAT =====
+// Format: "Subject|type|emoji|Chapter Title|Term|Topic1;Topic2;Topic3..."
+// Engine in Batch 4 turns EACH Topic into 1 FULL teacher lesson = 1000+ lessons
+var SYL_RAW = {
+"ECDA":[
+"English|lang|🔤|Ch1: Letters A-E|Term 1|A is for Apple;B is for Butterfly;C is for Cat;D is for Dog;E is for Elephant;Find A-E at home;Write A-E",
+"English|lang|🔤|Ch2: Letters F-J|Term 1|F is for Fish;G is for Goat;H is for Hen;I is for Igloo;J is for Juice;Sing F-J;Write F-J",
+"English|lang|🔤|Ch3: Colours & Shapes|Term 2|Red Blue Yellow;Green Pink Orange;Circle and Square;Triangle and Star;My Colourful World;Find colours;Draw shapes",
+"English|lang|🔤|Ch4: My Name & Family|Term 2|I Can Say My Name;My Mother and Father;My Brothers and Sisters;I Love My Family;Hello and Goodbye;My Family Picture;Greet everyone",
+"English|lang|🔤|Ch5: Rhymes & Stories|Term 3|Twinkle Twinkle Little Star;Baa Baa Black Sheep;The Little Red Hen;Goldilocks and 3 Bears;My Favourite Story;Act a story;Tell a story",
+"ChiShona|lang|🇿🇼|Ch1: Kwaziso|Term 1|Mhoro!;Mamuka;Maswera;Sara zvakanaka;Ndinokutendai;Greet Mama;Greet Baba",
+"ChiShona|lang|🇿🇼|Ch2: Mhuri|Term 1|Amai naBaba;Sekuru naAmbuya;Hanzvadzi neMukoma;Mwana;Mhuri Yangu;Draw family;Say Amai Baba",
+"ChiShona|lang|🇿🇼|Ch3: Mhuka|Term 2|Imbwa neKatsi;Mombe neMbudzi;Huku neDhadha;Shumba neNzou;Mhuka dzeMusha;Animal sounds;Draw animal",
+"ChiShona|lang|🇿🇼|Ch4: Nziyo neMitambo|Term 3|Nziyo dzeVana;Mitambo yeChivanhu;Ngano Stories;Kutamba;Kuimba;Dance;Sing",
+"Maths|maths|🔢|Ch1: Counting 1-5|Term 1|Counting 1 2 3;Counting 4 and 5;Show 5 Fingers;Count My Toys;1 to 5 Song;Count stones;Draw 5 stars",
+"Maths|maths|🔢|Ch2: Counting 1-10|Term 1|Counting 6 to 10;Count Backwards 5 to 1;How Many?;More and Less;Counting Stones;Write 1-10;Count fingers",
+"Maths|maths|🔢|Ch3: Shapes|Term 2|Circle Round Like Ball;Square 4 Sides;Triangle 3 Sides;Rectangle;Find Shapes at Home;Draw circle;Draw square",
+"Maths|maths|🔢|Ch4: Patterns & Sorting|Term 2|Red Blue Red Blue;Big and Small;Long and Short;Sort by Colour;Sort by Shape;Make pattern;Sort toys",
+"Maths|maths|🔢|Ch5: Measuring & Time|Term 3|Tall and Short;Heavy and Light;Morning and Night;Today and Tomorrow;My Day;Measure with hands;My timetable",
+"Science|science|🔬|Ch1: My Body|Term 1|Head Shoulders Knees Toes;My Eyes Ears Nose Mouth;My Hands and Feet;I Can See Hear Smell Taste;Keep Body Clean;Wash hands;Brush teeth",
+"Science|science|🔬|Ch2: Animals|Term 2|Farm Animals;Wild Animals;Animal Sounds Moo Woof Meow;Animal Babies;Animals Need Food Water;Draw animal;Act animal",
+"Science|science|🔬|Ch3: Plants|Term 2|Seed to Plant;Parts Root Stem Leaf;Plants Need Sun Water;Flowers Are Beautiful;Grow Your Own Plant;Water plant;Draw plant",
+"Science|science|🔬|Ch4: Weather & Water|Term 3|Sunny Day;Rainy Day;Cloudy and Windy;Water We Drink Water;Keep Water Clean;Weather chart;Drink water",
+"Social Science|social|🏠|Ch1: My Family|Term 1|Who Is In My Family?;I Help At Home;We Love Each Other;My Home;Family Rules;Help Mama;My family tree",
+"Social Science|social|🏠|Ch2: My School|Term 1|My School Ruby Academy;My Teacher;My Friends;School Rules;I Love School;Greet teacher;Share with friend",
+"Social Science|social|🏠|Ch3: Village & Helpers|Term 2|My Village Zaka;The Nurse Helps Us;The Farmer Grows Food;The Police Keep Us Safe;Thank You Helpers;Visit clinic;Thank farmer",
+"Social Science|social|🏠|Ch4: Zimbabwe|Term 3|Zimbabwe Is My Country;Harare Is Capital;Our Flag;Victoria Falls;I Am Proud Zimbabwean;Draw flag;Sing anthem",
+"Visual & Performing Arts|creative|🎨|Ch1: Colours & Drawing|Term 1|Draw a Circle;Colour Apple Red;Draw My Family;Finger Painting;My Beautiful Picture;Colour rainbow;Draw me",
+"Visual & Performing Arts|creative|🎨|Ch2: Singing & Dancing|Term 2|Sing Twinkle Twinkle;Clap and Dance;Traditional Dance;Play Drum;Sing in Shona;Dance show;Drum beat",
+"Visual & Performing Arts|creative|🎨|Ch3: Making & Acting|Term 3|Make Paper Hat;Make a Mask;Act Like Animal;Puppet Show;My Art Show;Make puppet;Act story",
+"PE & Health|creative|⚽|Ch1: Move & Play|Term 1|Run and Jump;Hop Like Frog;Throw and Catch Ball;Balance;Play With Friends;Race;Ball game",
+"PE & Health|creative|⚽|Ch2: Healthy Food|Term 2|Eat Sadza and Vegetables;Fruits Are Sweet;Drink Water;Wash Hands Before Eating;Brush My Teeth;Healthy plate;Wash hands",
+"PE & Health|creative|⚽|Ch3: Safety|Term 3|Look Left Look Right;Do Not Touch Fire;Stay With Grown-Ups;Say No to Strangers;I Am Safe;Road safety;Safe game",
+"ICT|ict|💻|Ch1: What Is Computer?|Term 1|This Is a Computer;Computer Phone Tablet;Parts Screen Keyboard Mouse;Turn On and Off;Computer Helps Us Learn;Name parts;Draw computer",
+"ICT|ict|💻|Ch2: Mouse & Keyboard|Term 2|Click the Mouse;Move the Mouse;Letters on Keyboard;Type My Name;Draw on Computer;Click game;Type A-Z",
+"ICT|ict|💻|Ch3: Safe Computer Use|Term 3|Sit Properly;Do Not Touch Wires;Ask Grown-Up for Help;Do Not Share My Name Online;Computer Time Is Short;Safe rules;Take break",
+"Life Skills|social|💛|Ch1: Please Thank You Sorry|Term 1|Say Please;Say Thank You;Say Sorry;Say Excuse Me;Good Manners;Practise manners;Kind words",
+"Life Skills|social|💛|Ch2: Sharing & Kindness|Term 2|Share My Toys;Help My Friend;Be Kind;Take Turns;We Are Friends;Share game;Help friend",
+"Life Skills|social|💛|Ch3: My Feelings|Term 3|I Am Happy;I Am Sad;I Am Angry What Do I Do?;I Am Scared;Tell a Grown-Up;Feelings faces;Tell teacher"
+],
+"ECDB":[
+"English|lang|🔤|Ch1: A-Z Alphabet|Term 1|Sing A-Z Song;Capital and Small Letters;A to Z in Order;Find the Letter;Write A-Z;ABC race;Letter hunt",
+"English|lang|🔤|Ch2: Sounds a e i o u|Term 1|a says ah Apple;e says eh Egg;i says ih Igloo;o says oh Orange;u says uh Umbrella;Sound game;Match sound",
+"English|lang|🔤|Ch3: Blending CVC|Term 2|c-a-t = Cat;d-o-g = Dog;p-i-g = Pig;s-u-n = Sun;Read My First Words;Blend game;Read cat dog",
+"English|lang|🔤|Ch4: Rhyming Words|Term 2|Cat Hat Mat;Dog Log Frog;Sun Fun Run;Pen Hen Ten;Rhyme Time;Make rhyme;Rhyme song",
+"English|lang|🔤|Ch5: Stories & Comprehension|Term 3|The Little Red Hen;Goldilocks;The 3 Little Pigs;Who What Where?;Tell Story Yourself;Retell story;Draw story",
+"ChiShona / Ndebele|lang|🇿🇼|Ch1: Kwaziso / Ukubingelela|Term 1|Mhoro! / Sawubona!;Mamuka / Livukile;Maswera / Litshonile;Ndinokutendai / Ngiyabonga;Mhuri Yangu / Umndeni Wami;Greet in Shona;Greet in Ndebele",
+"ChiShona / Ndebele|lang|🇿🇼|Ch2: Muviri / Umzimba|Term 2|Musoro / Ikhanda Head;Maziso / Amehlo Eyes;Nzeve / Izindlebe Ears;Muromo / Umlomo Mouth;Maoko neMakumbo;Touch body;Body song",
+"ChiShona / Ndebele|lang|🇿🇼|Ch3: Mhuka / Izilwane|Term 2|Imbwa / Inja Dog;Katsi / Ikati Cat;Mombe / Inkomo Cow;Mbudzi / Imbuzi Goat;Nzou / Indlovu Elephant;Animal sounds;Draw animal",
+"ChiShona / Ndebele|lang|🇿🇼|Ch4: Zvokudya / Ukudla|Term 3|Sadza / Isitshwala;Muriwo / Imifino Vegetables;Nyama / Inyama Meat;Mvura / Amanzi Water;Chibage / Ummbila Maize;Healthy food;My lunch",
+"Maths|maths|🔢|Ch1: Counting 1-10|Term 1|Count 1-10 Fingers;Count 1-10 Stones;Write 1-10;Before and After;Count Backwards 10-1;Count game;Write numbers",
+"Maths|maths|🔢|Ch2: Counting 11-20|Term 1|11 12 13 14 15;16 17 18 19 20;Count 20 Stones;10+10=20;Count to 20 Song;Count 20;Write 11-20",
+"Maths|maths|🔢|Ch3: Adding|Term 2|1+2=3;2+2=4;3+2=5;Add with Apples;Add with Stones;Add game;Word problems",
+"Maths|maths|🔢|Ch4: Taking Away|Term 2|5-1=4;5-2=3;4-1=3;Take Away Stones;More and Less;Take away game;Word problems",
+"Maths|maths|🔢|Ch5: Shapes & Money|Term 3|Circle Square Triangle Rectangle;3D Shapes Ball Box;Money Coins in Zimbabwe;Buy Sweet for $1;My Shape Book;Shape hunt;Shop game",
+"Science & Technology|science|🔬|Ch1: Living & Non-Living|Term 1|Living Things Grow;Dog Is Living;Stone Is Non-Living;Plant Is Living;Sort Living Non-Living;Living game;Sort game",
+"Science & Technology|science|🔬|Ch2: Plants Grow|Term 2|Seed to Plant;Plant Needs Sun Water Soil;Parts of Plant;Grow a Bean;Flowers and Fruits;Plant bean;Draw plant",
+"Science & Technology|science|🔬|Ch3: Weather|Term 2|Sunny Day;Rainy Day;Cloudy Day;Windy Day;What to Wear?;Weather chart;Dress for weather",
+"Science & Technology|science|🔬|Ch4: Water & Technology|Term 3|Water Is Life;We Drink Water;Water for Plants;What Is Technology?;Phone Helps Us Talk;Save water;Tech at home",
+"Social Science|social|🏠|Ch1: Family & School|Term 1|My Family Tree;I Help At Home;My School My Teacher;School Rules;My Friends;Family tree;School rules",
+"Social Science|social|🏠|Ch2: My Community|Term 2|My Village Zaka;Community Helpers;The Clinic;The Market;We Help Each Other;Helpers game;Visit market",
+"Social Science|social|🏠|Ch3: Zimbabwe Culture|Term 3|Our Flag;Our National Anthem;Mbira Music;Traditional Dance;I Am Zimbabwean;Draw flag;Dance",
+"Visual & Performing Arts|creative|🎨|Ch1: Drawing & Colouring|Term 1|Draw Me;Colour a Rainbow;Draw an Animal;Mix Colours;My Art Book;Draw rainbow;Mix colours",
+"Visual & Performing Arts|creative|🎨|Ch2: Music & Dance|Term 2|Sing a Song;Clap Rhythm;Traditional Dance;Play Shakers;Dance Show;Clap game;Dance",
+"Visual & Performing Arts|creative|🎨|Ch3: Drama & Making|Term 3|Act a Story;Make a Puppet;Make a Mask;Puppet Show;Art Exhibition;Make mask;Puppet show",
+"PE & Health|creative|⚽|Ch1: Ball Games|Term 1|Throw a Ball;Catch a Ball;Kick a Ball;Bounce a Ball;Team Game;Throw catch;Kick game",
+"PE & Health|creative|⚽|Ch2: Healthy Habits|Term 2|Wash Hands;Brush Teeth;Eat Healthy Food;Drink Water;Sleep Early;Wash hands;Healthy plate",
+"PE & Health|creative|⚽|Ch3: Safety & First Aid|Term 3|Road Safety;Do Not Play with Fire;If I Get Hurt Tell Teacher;Stay Safe;Call for Help;Road game;Safe rules",
+"ICT|ict|💻|Ch1: Parts of Computer|Term 1|Screen We See;Keyboard We Type;Mouse We Click;Speaker We Hear;CPU The Brain;Name parts;Draw computer",
+"ICT|ict|💻|Ch2: Using Mouse & Keyboard|Term 2|Click and Double Click;Move Mouse;Find Letters A-Z;Type My Name;Draw with Paint;Mouse game;Type name",
+"ICT|ict|💻|Ch3: Phone Tablet & Safety|Term 3|Phone and Tablet;Apps for Learning;Do Not Share My Photo;Ask Grown-Up;Take Breaks;Safe apps;Take break",
+"Life Skills|social|💛|Ch1: Good Manners|Term 1|Please Thank You Sorry;Greet Grown-Ups;Listen to Teacher;Wait for My Turn;Say Nice Words;Manners game;Kind words",
+"Life Skills|social|💛|Ch2: Feelings & Friends|Term 2|I Feel Happy;I Feel Sad What To Do?;Make Friends;Share and Take Turns;Say Sorry and Forgive;Feelings faces;Make friend",
+"Life Skills|social|💛|Ch3: I Am Special|Term 3|I Am Special;I Can Do It;I Am Brave;I Love Myself;Arise and Shine;I am special;Shine song"
+],
+"G1":[
+"English|lang|📚|Ch1: Phonics sh ch th wh|Term 1|sh Ship Shop Fish;ch Chair Chicken Chalk;th This That Them;wh What When Where;Read sh ch th wh Words;Phonics game;Read words",
+"English|lang|📚|Ch2: Sentences|Term 1|Capital + Full Stop;I Am a Star;I Like Apples;Write 3 Sentences;Read My Sentences;Write sentence;Fix sentence",
+"English|lang|📚|Ch3: Reading My First Book|Term 2|Read Slowly Word by Word;Who What Where?;Tom Has a Red Ball;Retell the Story;Read for 10 Minutes;Read book;Answer questions",
+"English|lang|📚|Ch4: Nouns & Verbs|Term 2|Noun Naming Word;Verb Doing Word;Find Nouns in Room;Act Out Verbs;Noun + Verb Sentences;Find nouns;Act verbs",
+"English|lang|📚|Ch5: Comprehension & Writing|Term 3|Read a Story;Answer Questions;Write a Short Story;My Weekend;My Best Friend;Write story;Tell weekend",
+"ChiShona / Ndebele|lang|🇿🇼|Ch1: Kuverenga Reading|Term 1|Mavhawero a e i o u;Ba Be Bi Bo Bu;Ma Me Mi Mo Mu;Verenga Mazwi;Verenga Mutsetse;Read syllables;Read words",
+"ChiShona / Ndebele|lang|🇿🇼|Ch2: Kunyora Writing|Term 2|Nyora Zita Rangu;Nyora Mutsetse;Nyora Mhuri Yangu;Nyora Zuva Rangu;Nyora Tsamba;Write name;Write letter",
+"ChiShona / Ndebele|lang|🇿🇼|Ch3: Tsumo neNziyo|Term 3|Tsumo Chara chimwe;Tsumo Kufamba kwemvura;Nziyo dzeVana;Ngano Tsuro naGudo;Mitambo yeChivanhu;Say tsumo;Sing song",
+"Maths|maths|🔢|Ch1: Numbers to 100|Term 1|Count 1 to 50;Count 50 to 100;Count in 10s;Before After Between;Write Numbers to 100;Count 100;Number game",
+"Maths|maths|🔢|Ch2: Addition|Term 1|Add with Stones;5+3=8;10+5=15;Add Two Numbers;Word Problems Apples;Add game;Apple problems",
+"Maths|maths|🔢|Ch3: Subtraction|Term 2|5-2=3;10-4=6;Take Away Stones;Word Problems Sweets;Check with Addition;Take away game;Sweet problems",
+"Maths|maths|🔢|Ch4: Money ZiG|Term 2|Coins in Zimbabwe;Notes in Zimbabwe;$1+$1=$2;$5-$2=$3;Shopping Game;Shop game;Change game",
+"Maths|maths|🔢|Ch5: Time Shapes Patterns|Term 3|O'clock 1 2 3;Days of Week;Months of Year;2D and 3D Shapes;Patterns;Time game;Shape game",
+"Science & Technology|science|🔬|Ch1: Living & Non-Living|Term 1|Living Grow Eat Breathe;Animals Are Living;Plants Are Living;Stone Is Non-Living;Sort Living Non-Living;Living game;Sort game",
+"Science & Technology|science|🔬|Ch2: Water Air & Soil|Term 2|Water Is Life;We Need Air;Soil Helps Plants;Keep Water Clean;Save Water;Save water;Clean water",
+"Science & Technology|science|🔬|Ch3: My Environment|Term 2|My Home Environment;Keep Environment Clean;Do Not Litter;Plant a Tree;Protect Animals;Clean up;Plant tree",
+"Science & Technology|science|🔬|Ch4: Technology at Home|Term 3|What Is Technology?;Phone Radio TV;Computer Helps Learn;Use Technology Safely;My Favourite Technology;Tech at home;Safe tech",
+"Social Science|social|🏠|Ch1: Family & School|Term 1|My Family Tree;Roles in Family;My School Ruby Academy;School Rules;My Community;Family roles;School rules",
+"Social Science|social|🏠|Ch2: Helpers in Community|Term 2|Nurse Doctor;Teacher Farmer;Police Soldier;Shopkeeper;Thank You Helpers;Helpers game;Thank helpers",
+"Social Science|social|🏠|Ch3: Zimbabwe My Country|Term 3|Zimbabwe 10 Provinces;Harare Capital City;Our Flag & Anthem;Great Zimbabwe;Heritage Mbira Dance Totems;Provinces;Heritage",
+"Visual & Performing Arts|creative|🎨|Ch1: Drawing & Painting|Term 1|Draw a Person;Paint a Rainbow;Mix Colours;Draw My Village;Art Show;Draw person;Mix colours",
+"Visual & Performing Arts|creative|🎨|Ch2: Music & Dance|Term 2|Sing in English;Sing in Shona;Clap Rhythm;Traditional Dance;Play Instruments;Sing song;Dance",
+"Visual & Performing Arts|creative|🎨|Ch3: Drama & Craft|Term 3|Act a Story;Make a Puppet;Make a Card;Drama Show;My Craft Book;Make card;Drama",
+"PE & Health|creative|⚽|Ch1: Athletics|Term 1|Run Fast;Jump Far;Throw a Ball;Relay Race;Sports Day;Run race;Jump game",
+"PE & Health|creative|⚽|Ch2: Healthy Living|Term 2|Eat Balanced Diet;Drink Water;Exercise Every Day;Sleep Early;Clean Body;Healthy plate;Exercise",
+"PE & Health|creative|⚽|Ch3: Safety|Term 3|Road Safety;Home Safety;Water Safety;Stranger Danger;First Aid Tell Teacher;Road game;Safe rules",
+"ICT|ict|💻|Ch1: Computer Parts|Term 1|Monitor Keyboard Mouse CPU;Printer Prints Pictures;Speaker Sound;Turn On Off Properly;Care for Computer;Name parts;Care game",
+"ICT|ict|💻|Ch2: Keyboard & Typing|Term 2|Letters A-Z on Keyboard;Numbers 0-9;Space Bar;Type My Name;Type a Sentence;Type name;Type sentence",
+"ICT|ict|💻|Ch3: Paint & Internet Safety|Term 3|Draw in Paint;Colour in Paint;What Is Internet?;Do Not Share My Name Photo;Ask Grown-Up;Paint draw;Internet safety",
+"Agriculture|agri|🌱|Ch1: Farming in Zimbabwe|Term 1|What Is Farming?;Farmer Grows Food;Crops Maize Vegetables;Animals Cow Goat Chicken;My School Garden;Farm visit;Garden",
+"Agriculture|agri|🌱|Ch2: Plants Grow|Term 2|Seed to Plant;Plant Needs Sun Water Soil;Grow Beans;Water Your Plant;Harvest;Grow beans;Harvest",
+"Agriculture|agri|🌱|Ch3: Animals & Food|Term 3|Farm Animals;Animals Give Us Food;Milk Eggs Meat;Care for Animals;My Favourite Animal;Animal food;Care animals",
+"Life Skills|social|💛|Ch1: Good Manners & Rules|Term 1|Please Thank You Sorry;Greet Grown-Ups;Listen;Wait Turn;School Rules;Manners game;Rules",
+"Life Skills|social|💛|Ch2: Feelings & Friends|Term 2|I Feel Happy Sad Angry;Make Friends;Share Take Turns;Say Sorry Forgive;Be Kind;Feelings game;Make friend",
+"Life Skills|social|💛|Ch3: I Can Do It|Term 3|I Am Brave;I Can Read;I Can Count;I Love Myself;Arise and Shine;I can;Shine"
+],
+"G2":[
+"English|lang|📚|Ch1: Nouns|Term 1|Noun Naming Word;Person Nouns;Place Nouns;Thing Nouns;Find 5 Nouns;Noun game;Write nouns",
+"English|lang|📚|Ch2: Verbs & Adjectives|Term 1|Verb Doing Word;Adjective Describing Word;Run Jump Sing;Big Small Red;Describe My Friend;Act verbs;Describe",
+"English|lang|📚|Ch3: Sentences & Punctuation|Term 2|Capital + Full Stop;Question Mark ?;Exclamation !;Write Questions;Write Sentences;Punctuation game;Write questions",
+"English|lang|📚|Ch4: Reading Comprehension|Term 2|Read a Story;Who What Where When Why?;Main Idea;Retell in My Words;Read Every Day;Read story;Answer 5W",
+"English|lang|📚|Ch5: Writing My Story|Term 3|Plan My Story;Beginning Middle End;Write My Story;Draw Pictures;Read My Story to Class;Plan story;Write story",
+"ChiShona / Ndebele|lang|🇿🇼|Ch1: Kuverenga|Term 1|Verenga Ndima;Verenga Nyaya;Mazwi Akaoma;Mubvunzo neMhinduro;Verenga Zvinonzwika;Read passage;Answer questions",
+"ChiShona / Ndebele|lang|🇿🇼|Ch2: Kunyora|Term 2|Nyora Ndima;Nyora Nyaya;Nyora Tsamba;Nyora Zuva Rangu;Nyora Shamwari Yangu;Write paragraph;Write letter",
+"ChiShona / Ndebele|lang|🇿🇼|Ch3: Tsumo Ngano Nziyo|Term 3|Tsumo: Rume rimwe;Tsumo: Chitsva;Ngano: Tsuro naGudo;Nziyo dzeChivanhu;Mitambo;Say tsumo;Tell ngano",
+"Maths|maths|🔢|Ch1: Place Value|Term 1|23 = 2 Tens + 3 Ones;45 = 40 + 5;Tens and Ones;Break 34 56 71;Place Value Game;Break numbers;Place game",
+"Maths|maths|🔢|Ch2: Addition & Subtraction to 100|Term 1|23 + 12 = 35;45 - 12 = 33;Add Tens;Take Away Tens;Word Problems;Add game;Word problems",
+"Maths|maths|🔢|Ch3: Multiplication 2 5 10|Term 2|2x Table;5x Table;10x Table;2 Groups of 3;Multiplication Song;Times game;Sing tables",
+"Maths|maths|🔢|Ch4: Division & Fractions|Term 2|Share Equally;Half and Quarter;Divide 6 by 2;Half of Apple;Fraction Game;Share game;Half game",
+"Maths|maths|🔢|Ch5: Money Time Length|Term 3|Money ZiG Shopping;Time Half Past;Days Months Year;Measure Length;Weight;Shop game;Time game",
+"Science & Technology|science|🔬|Ch1: Plants & Animals|Term 1|Parts of Plant;Animals and Babies;Animals Eat;Habitats;Food Chain;Plant parts;Animal babies",
+"Science & Technology|science|🔬|Ch2: Water Air Soil|Term 2|Water Cycle;Air Is Everywhere;Soil Types;Keep Water Clean;Save Water;Water cycle;Soil game",
+"Science & Technology|science|🔬|Ch3: Energy & Forces|Term 2|Sun Gives Light Heat;Push and Pull;Magnets;Electricity at Home;Stay Safe;Push pull;Magnet game",
+"Science & Technology|science|🔬|Ch4: Technology & Environment|Term 3|Machines Help Us;Computer Phone TV;Keep Environment Clean;Recycle;Protect Animals;Machines;Recycle",
+"Social Science|social|🏠|Ch1: My Family & Community|Term 1|My Family;Roles;My Community;Leaders;Rules;Family roles;Community leaders",
+"Social Science|social|🏠|Ch2: Zimbabwe Provinces|Term 2|10 Provinces;Harare Bulawayo Masvingo;Manicaland Mashonaland;Matabeleland Midlands;My Province Masvingo;Provinces game;My province",
+"Social Science|social|🏠|Ch3: Heritage & Culture|Term 3|Great Zimbabwe;Mbira;Traditional Dance;Totems;National Heroes;Heritage game;Dance",
+"Visual & Performing Arts|creative|🎨|Ch1: Art & Colour|Term 1|Primary Colours;Secondary Colours;Mix Colours;Draw and Paint;Art Exhibition;Mix colours;Paint",
+"Visual & Performing Arts|creative|🎨|Ch2: Music & Dance|Term 2|Sing Songs;Rhythm;Mbira;Traditional Dance;Instruments;Sing;Dance",
+"Visual & Performing Arts|creative|🎨|Ch3: Drama & Craft|Term 3|Act a Play;Make Costume;Make Props;Drama Show;Craft;Make costume;Drama",
+"PE & Health|creative|⚽|Ch1: Athletics & Games|Term 1|Run Jump Throw;Relay;Football;Netball;Team Games;Football;Relay",
+"PE & Health|creative|⚽|Ch2: Healthy Body|Term 2|Balanced Diet;Exercise;Hygiene;Sleep;Clean Water;Healthy plate;Exercise",
+"PE & Health|creative|⚽|Ch3: Safety & First Aid|Term 3|Road Safety;Home Safety;Water Safety;First Aid;Call for Help;Road game;First aid",
+"ICT|ict|💻|Ch1: Computer Basics|Term 1|Parts of Computer;Desktop;Icons;Open an App;Save My Work;Desktop;Open app",
+"ICT|ict|💻|Ch2: Typing & Word|Term 2|Type Words;Type Sentences;Backspace Delete;Capital Letters;Type My Story;Type words;Type story",
+"ICT|ict|💻|Ch3: Internet & Safety|Term 3|What Is Internet?;Search Safely;Do Not Share Personal Info;Kind Online;Ask Grown-Up;Internet safety;Kind online",
+"Agriculture|agri|🌱|Ch1: Crops|Term 1|Maize;Vegetables;Fruits;Grow Maize;Harvest;Grow maize;Harvest",
+"Agriculture|agri|🌱|Ch2: Animals|Term 2|Cow Goat Chicken Pig;Animals Need Food Water Shelter;Milk Eggs Meat;Care for Animals;My Farm;Care animals;Farm",
+"Agriculture|agri|🌱|Ch3: Garden & Soil|Term 3|Prepare Soil;Plant Seeds;Water Garden;Weed Garden;Harvest Garden;Garden;Weed",
+"Life Skills|social|💛|Ch1: Manners & Respect|Term 1|Respect Grown-Ups;Greet;Listen;Share;Kind Words;Respect;Kind words",
+"Life Skills|social|💛|Ch2: Feelings & Friendship|Term 2|Feelings;Make Friends;Solve Problems;Say Sorry;Forgive;Feelings;Solve problem",
+"Life Skills|social|💛|Ch3: Confidence|Term 3|I Am Brave;I Can Learn;I Am Special;Arise and Shine;My Dream;Brave;Dream"
+]
+};
+</script>
+<script>
+// ===== ENGINE: SYL_RAW -> 1000+ FULL LESSONS =====
+var CURRICULUM={};
+var CLASS_MAP={"ECD A":"ECDA","ECD B":"ECDB","Grade 1":"G1","Grade 2":"G2"};
+var CLASS_LABEL={ECDA:"ECD A",ECDB:"ECD B",G1:"Grade 1",G2:"Grade 2"};
+var CLASS_AGE={ECDA:"Ages 3-4",ECDB:"Ages 4-5",G1:"Ages 5-6",G2:"Ages 6-7"};
+var IMGS={
+lang:"https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=800&q=80",
+maths:"https://images.unsplash.com/photo-1596495578065-6e0763fa1178?w=800&q=80",
+science:"https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?w=800&q=80",
+social:"https://images.unsplash.com/photo-1511895426328-dc8714191300?w=800&q=80",
+creative:"https://images.unsplash.com/photo-1513151233558-d860c5398176?w=800&q=80",
+ict:"https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=800&q=80",
+agri:"https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?w=800&q=80"
+};
+function buildCurriculum(){
+  Object.keys(SYL_RAW).forEach(function(clsKey){
+    var subjects=[]; var seen={};
+    SYL_RAW[clsKey].forEach(function(line){
+      var p=line.split("|"); // Subject|type|emoji|Chapter|Term|Topics
+      var subjName=p[0], type=p[1], emoji=p[2], chapTitle=p[3], term=p[4];
+      var topics=p[5].split(";");
+      var key=subjName;
+      if(!seen[key]){ seen[key]=true; subjects.push({id:"s"+subjects.length+"_"+clsKey, title:subjName+" — "+CLASS_LABEL[clsKey], type:type, emoji:emoji, color:type==="ict"?"linear-gradient(160deg,#7C5CFF,#2D9CDB)":type==="maths"?"linear-gradient(160deg,#2D9CDB,#7C5CFF)":type==="lang"?"linear-gradient(160deg,#FF2E7E,#FF8AC2)":type==="science"?"linear-gradient(160deg,#00D68F,#00B4D8)":type==="agri"?"linear-gradient(160deg,#00D68F,#00B4D8)":"linear-gradient(160deg,#FF8A3D,#FFD93D)", desc:"Full "+subjName+" • "+CLASS_LABEL[clsKey]+" • Zimbabwe Curriculum", img:IMGS[type]||IMGS.lang, chapters:[]}); }
+      var subj=subjects[subjects.length-1];
+      // find subject if not last (subjects repeat)
+      for(var i=0;i<subjects.length;i++){ if(subjects[i].title.indexOf(subjName)===0) subj=subjects[i]; }
+      subj.chapters.push({title:chapTitle, term:term, topics:topics, words:topics.join(", "), img:IMGS[type]||IMGS.lang});
+    });
+    CURRICULUM[clsKey]={label:CLASS_LABEL[clsKey], age:CLASS_AGE[clsKey], subjects:subjects};
+  });
+}
+// Each Topic = 1 FULL lesson. Count = total topics
+function totalLessons(){ var n=0; Object.keys(CURRICULUM).forEach(function(k){ CURRICULUM[k].subjects.forEach(function(s){ s.chapters.forEach(function(c){ n+=c.topics.length; }); }); }); return n; }
+function countLessonsForClass(clsKey){ var n=0; if(!CURRICULUM[clsKey]) return 0; CURRICULUM[clsKey].subjects.forEach(function(s){ s.chapters.forEach(function(c){ n+=c.topics.length; }); }); return n; }
+// Build a FULL teacher lesson from a topic - like in-class teacher
+function makeLesson(clsKey, subj, chap, topic, chapIdx, topicIdx){
+  var clsLabel=CLASS_LABEL[clsKey];
+  var clean=topic.replace(/^[0-9]+\s*/,"");
+  return {
+    title: clean,
+    term: chap.term,
+    chapter: chap.title,
+    obj: "By the end, I can understand and explain: "+clean+" — "+clsLabel,
+    words: chap.words,
+    img: chap.img,
+    ruby: "Hello my little star! Welcome to "+clsLabel+"! Today, Teacher Ruby will teach you: "+clean+". Listen carefully. I will teach you slowly, word by word, with examples from Zimbabwe — from Zaka, from our homes, from our farms. Are you ready? Say: Yes Teacher! Let's learn: "+clean+". Repeat after me... "+clean+"... Very good! You are shining!",
+    plan: [
+      ["👋 1. Greeting", "Teacher greets you: Mhoro! Hello! How are you today? You answer: I am fine, thank you!"],
+      ["🔄 2. Recap", "Teacher asks: What did we learn last time? You remember and say it. If you forget, Teacher reminds you slowly."],
+      ["📖 3. New Words", "New words today: "+chap.words.split(",").slice(0,4).join(", ")+". Say each word after Teacher."],
+      ["👩🏾‍🏫 4. Teach", "Teacher teaches: "+clean+" in full detail, with real Zimbabwe examples, questions, and practice. See Steps below."],
+      ["✋ 5. Activity", "You do the activity with Teacher. Then you do it alone."],
+      ["📝 6. Quiz + Homework", "Quiz to check you. Homework for home. Praise: Well done, little star!"]
+    ],
+    steps: [
+      "STEP 1 — Listen: Teacher says: "+clean+". Listen slowly. What do you hear? Say it with Teacher: "+clean+".",
+      "STEP 2 — Understand: What does it mean? Teacher explains with a real example from Zimbabwe: At home in Zaka, at school, on the farm, with Mama and Baba. Example: "+clean+" — we see it, we use it, we love it.",
+      "STEP 3 — Look and Point: Look at the picture. Point to it. Name it. Say: This is "+clean+". Teacher asks: Where do you see it at home? You answer.",
+      "STEP 4 — Practise With Teacher: Teacher does it, you copy. Teacher asks you questions, you answer out loud. If you make a mistake, Teacher says: It's okay! Let's try again, slowly. You are learning!",
+      "STEP 5 — Do It Alone: Now YOU do it alone — without Teacher. Draw it, say it, write it, or act it. Teacher watches and smiles. You did it!"
+    ],
+    questions: "Teacher asks you: 1) What is "+clean+"? 2) Can you give me one example from home? 3) Can you say it in Shona / English? 4) Can you draw it? Answer out loud — even if you are shy, try! Ruby is proud of you.",
+    activity: "Activity: Draw / say / act / write about: "+clean+". Show Mama, Baba or Teacher. Colour it, label it, and tell someone at home what you learned today. Take a photo if you can!",
+    homework: "Homework: 1) Tell Mama/Baba what "+clean+" means. 2) Find 3 examples at home. 3) Draw 1 picture and write the word. Bring it tomorrow — Teacher will praise you!",
+    quiz: makeQuiz(clean, subj, chap)
+  };
+}
+function makeQuiz(topic, subj, chap){
+  var t=topic.toLowerCase();
+  var q1={q:"What did we learn today?", opts:[topic, "Something else", "Nothing"], ans:0};
+  var q2, q3, q4;
+  if(t.indexOf("count")>-1||t.indexOf("add")>-1||t.indexOf("number")>-1||subj.type==="maths"){
+    q2={q:"Which one shows you are counting correctly?", opts:["1, 2, 3 in order","3, 1, 2 mixed","I don't count"], ans:0};
+    q3={q:"What do we use to count at home in Zimbabwe?", opts:["Stones, fingers, maize","Clouds only","Nothing"], ans:0};
+    q4={q:"1 + 2 = ?", opts:["3","5","1"], ans:0};
+  } else if(subj.type==="ict"){
+    q2={q:"Which one is part of a computer?", opts:["Keyboard / Mouse / Screen","Pot / Pan","Tree"], ans:0};
+    q3={q:"What do we do on a computer?", opts:["Learn, type, draw safely","Touch wires","Share my name online"], ans:0};
+    q4={q:"Who do we ask for help on computer?", opts:["Grown-up / Teacher","Stranger online","Nobody"], ans:0};
+  } else if(t.indexOf("shona")>-1||t.indexOf("mhoro")>-1||t.indexOf("mhuri")>-1){
+    q2={q:"Mhoro means...", opts:["Hello","Goodbye","No"], ans:0};
+    q3={q:"Amai means...", opts:["Mother","Father","Dog"], ans:0};
+    q4={q:"We speak Shona in...", opts:["Zimbabwe","Moon","Ocean"], ans:0};
+  } else {
+    q2={q:"Can you give one example from home?", opts:["Yes — I can tell Teacher","No — I will not try","I forget everything"], ans:0};
+    q3={q:"What should you do if you don't understand?", opts:["Ask Teacher slowly again","Keep quiet","Cry"], ans:0};
+    q4={q:"How do you feel after learning?", opts:["Proud — I am shining!","Bored","Angry"], ans:0};
+  }
+  return [q1,q2,q3,q4];
+}
+
+// ===== STATE =====
+var authMode='login', currentRole='learner', currentUser={name:'Amy',cls:'ECD B',child:'Amy'}, stars=128, rubyVoice='woman', voiceOn=true, studyOn=true, currentFilter='all', completedLessons={}, currentLesson=null, currentLessonList=[], lessonCount=0, lastRubyText='Hi little star!', calm=false, drawing=false, drawCtx=null, currentSubject=null, currentChapter=null;
+function showToast(m){ try{ var t=document.getElementById('toast'); t.textContent=m; t.style.opacity='1'; setTimeout(function(){t.style.opacity='0'},3000); }catch(e){ alert(m); } }
+function $id(id){ return document.getElementById(id); }
+function hide(id){ var e=$id(id); if(e) e.classList.add('hidden'); }
+function showEl(id){ var e=$id(id); if(e) e.classList.remove('hidden'); }
+function getAccounts(){ try{ return JSON.parse(localStorage.getItem('ruby_accounts')||'{}'); }catch(e){ return {}; } }
+function saveAccounts(a){ try{ localStorage.setItem('ruby_accounts', JSON.stringify(a)); }catch(e){} }
+function setBoy(){ showToast('🚀 Boy World!'); }
+function setGirl(){ showToast('🦋 Girl World!'); }
+function toggleCalm(){ calm=!calm; document.body.classList.toggle('calm-mode',calm); showToast(calm?'🌿 Calm ON':'🌿 Calm OFF'); }
+function setAuth(mode){
+  authMode=mode;
+  document.querySelectorAll('.auth-tab').forEach(function(b){ b.classList.remove('active'); });
+  var btn=$id(mode==='login'?'auth-login-btn':'auth-signup-btn'); if(btn) btn.classList.add('active');
+  $id('authHint').textContent = mode==='login' ? '🔐 You are LOGGING IN — Enter your existing account.' : '✨ You are SIGNING UP — Create a NEW account.';
+  document.querySelectorAll('.authLabel').forEach(function(el){ el.textContent = mode==='login' ? 'Login' : 'Sign Up'; });
+  if($id('learnerMainBtn')) $id('learnerMainBtn').textContent = mode==='login' ? '🔐 Login to My Learner Zone →' : '✨ Create My Learner Account →';
+  if($id('teacherMainBtn')) $id('teacherMainBtn').textContent = mode==='login' ? '🔐 Login to Teacher Dashboard →' : '✨ Create Teacher Account →';
+  if($id('parentMainBtn')) $id('parentMainBtn').textContent = mode==='login' ? '🔐 Login to My Child\'s Dashboard →' : '✨ Create Parent + Child Account →';
+  if($id('teacherCodeWrap')) $id('teacherCodeWrap').classList.toggle('hidden', mode!=='signup');
+  if($id('parentChildWrap')) $id('parentChildWrap').classList.toggle('hidden', mode!=='signup');
+  if($id('parentChildSelectWrap')) $id('parentChildSelectWrap').classList.toggle('hidden', mode!=='signup');
+  showToast(mode==='login' ? '🔐 LOGIN mode' : '✨ SIGN UP mode');
+}
+function pickRole(role){
+  currentRole=role;
+  document.querySelectorAll('.role-btn').forEach(function(b){ b.classList.remove('selected'); });
+  var sel=$id('role-'+role); if(sel) sel.classList.add('selected');
+  document.querySelectorAll('.login-form').forEach(function(f){ f.classList.add('hidden'); });
+  showEl('login-'+role);
+}
+// ===== LOGIN - FIXED, CANNOT FAIL =====
+function loginAs(role){
+  try{
+    var accounts=getAccounts();
+    if(role==='learner'){
+      var name=($id('learnerName').value||'').trim(); var cls=$id('learnerClassInput').value; var pass=$id('learnerPass').value;
+      if(!name){ showToast('❌ Please type Learner Name'); return; }
+      var key='learner:'+name.toLowerCase();
+      if(authMode==='signup'){
+        if(!pass){ showToast('❌ Please set a Password'); return; }
+        accounts[key]={name:name,cls:cls,pass:pass,role:'learner'}; saveAccounts(accounts); showToast('✨ Account created for '+name+'! Logged in!');
+      } else {
+        if(accounts[key]){ if(accounts[key].pass!==pass){ showToast('❌ Wrong password for '+name); return; } }
+        else if(!(name.toLowerCase()==='amy' && (pass===''||pass==='ruby123'))){ showToast('❌ No account for '+name+' — Tap ✨ Sign Up first!'); return; }
+        showToast('✅ Welcome back '+name+'!');
+      }
+      currentUser={name:name,cls:cls,child:name}; currentRole='learner';
+      $id('learnerGreet').textContent=name; $id('learnerGreetClass').textContent=cls; $id('liveClassName').textContent=cls;
+    }
+    if(role==='teacher'){
+      var tname=($id('teacherName').value||'').trim() || 'Sir Sungai Nixon'; var tpass=$id('teacherPass').value;
+      var tkey='teacher:'+tname.toLowerCase();
+      if(authMode==='signup'){
+        var code=$id('teacherCode')?$id('teacherCode').value.trim():"";
+        if(code!=='RUBY-TEACHER' && code!=='ruby123'){ showToast('❌ Wrong Director Code. Ask Sir Nixon for RUBY-TEACHER'); return; }
+        if(!tpass){ showToast('❌ Please set a Password'); return; }
+        accounts[tkey]={name:tname,pass:tpass,role:'teacher'}; saveAccounts(accounts); showToast('✨ Teacher account created!');
+      } else {
+        if(accounts[tkey]){ if(accounts[tkey].pass!==tpass){ showToast('❌ Wrong password'); return; } }
+        else if(tpass!=='ruby123' && tpass!==''){ showToast('❌ No teacher account — Tap ✨ Sign Up first'); return; }
+        showToast('✅ Teacher logged in! Welcome '+tname);
+      }
+      currentUser={name:tname,cls:'All Classes',child:''}; currentRole='teacher';
+      $id('teacherGreet').textContent=tname;
+    }
+    if(role==='parent'){
+      var pname=($id('parentName').value||'').trim(); var ppass=$id('parentPass').value;
+      if(!pname){ showToast('❌ Please type Parent Name'); return; }
+      var pkey='parent:'+pname.toLowerCase(); var child='';
+      if(authMode==='signup'){
+        child=($id('parentChildName').value||'').trim(); var childCls=$id('parentChildClass').value;
+        if(!child){ showToast('❌ Please type Child Name'); return; }
+        if(!ppass){ showToast('❌ Please set a Password'); return; }
+        accounts[pkey]={name:pname,pass:ppass,role:'parent',child:child,childCls:childCls}; saveAccounts(accounts);
+        accounts['learner:'+child.toLowerCase()]={name:child,cls:childCls,pass:ppass,role:'learner'}; saveAccounts(accounts);
+        showToast('✨ Parent + Child created! Child '+child+' can Login as Learner!');
+      } else {
+        if(accounts[pkey]){ if(accounts[pkey].pass!==ppass){ showToast('❌ Wrong password'); return; } child=accounts[pkey].child; }
+        else { child=$id('parentChildInput').value; if(!accounts[pkey]){ showToast('❌ No account for '+pname+' — Tap ✨ Sign Up first!'); return; } }
+        showToast('✅ Parent logged in! Showing ONLY '+child);
+      }
+      currentUser={name:pname,cls:'',child:child}; currentRole='parent';
+      $id('parentGreet').textContent=pname; $id('parentChildName').textContent=child;
+    }
+    hide('screen-login'); var w=$id('worldBg'); if(w) w.style.display='none';
+    showEl('appBar'); hide('screen-learner'); hide('screen-teacher'); hide('screen-parent'); showEl('screen-'+role);
+    document.body.style.background='#F3E8FF'; document.body.style.overflow='auto';
+    var titles={learner:'🎮 Learner Zone',teacher:'👩🏾‍🏫 Teacher Dashboard',parent:'👨‍👩‍👧 Parent Dashboard'};
+    $id('appBarTitle').textContent='RUBY ONLINE SCHOOL — '+titles[role].toUpperCase();
+    $id('appBarSub').textContent = role==='learner' ? '✅ LOGGED IN as Learner • '+currentUser.name+' • '+currentUser.cls : role==='teacher' ? '✅ LOGGED IN as Teacher • '+currentUser.name : '✅ LOGGED IN as Parent • '+currentUser.name+' • Child: '+currentUser.child;
+    buildRoleNav(role);
+    if(role==='learner'){ renderSubjects(); showLearnerTab('lessons'); }
+    if(role==='parent'){ loadChild(currentUser.child); }
+    if(role==='teacher'){ renderTeacherSyllabus(); }
+    window.scrollTo(0,0);
+  }catch(e){ showToast('Login error: '+e.message); }
+}
+function buildRoleNav(role){
+  var nav=$id('roleNav');
+  if(role==='learner') nav.innerHTML='<button onclick="showLearnerTab(\'lessons\')" class="bg-white px-4 py-2 rounded-full font-bold text-xs shadow">📚 My Lessons</button><button onclick="showLearnerTab(\'games\')" class="bg-white px-4 py-2 rounded-full font-bold text-xs shadow">🎮 Games</button><button onclick="showLearnerTab(\'ruby\')" class="bg-white px-4 py-2 rounded-full font-bold text-xs shadow">🤖 Ruby</button><button onclick="showLearnerTab(\'live\')" class="bg-white px-4 py-2 rounded-full font-bold text-xs shadow">🔴 Live</button>';
+  if(role==='teacher') nav.innerHTML='<button class="bg-white px-4 py-2 rounded-full font-bold text-xs shadow">👩🏾‍🏫 Teacher Home</button>';
+  if(role==='parent') nav.innerHTML='<button class="bg-white px-4 py-2 rounded-full font-bold text-xs shadow">👨‍👩‍👧 My Child</button>';
+}
+function logout(){
+  hide('screen-learner'); hide('screen-teacher'); hide('screen-parent'); hide('appBar');
+  var w=$id('worldBg'); if(w) w.style.display='block';
+  var s=$id('screen-login'); s.classList.remove('hidden'); s.style.display='flex';
+  document.body.style.background='#7C5CFF'; document.body.style.overflow='hidden';
+  setAuth('login'); if(window.speechSynthesis) speechSynthesis.cancel();
+  window.scrollTo(0,0); showToast('👋 Logged out.');
+}
+// ===== LEARNER =====
+function showLearnerTab(tab){
+  document.querySelectorAll('.learner-tab').forEach(function(e){ e.classList.add('hidden'); });
+  showEl('learner-'+tab);
+  document.querySelectorAll('#screen-learner .tab-btn').forEach(function(b){ b.classList.remove('active'); });
+  var b=$id('tab-'+tab); if(b) b.classList.add('active');
+  if(tab==='lessons') renderSubjects();
+}
+function getClsKey(){ return CLASS_MAP[currentUser.cls]||'ECDB'; }
+function renderSubjects(){
+  var grid=$id('subjectsGrid'); if(!grid) return; grid.innerHTML='';
+  var clsKey=getClsKey(); var cls=CURRICULUM[clsKey]; if(!cls) return;
+  var list=cls.subjects.filter(function(s){ return currentFilter==='all' || s.type===currentFilter; });
+  list.forEach(function(s){
+    var total=0, done=0; s.chapters.forEach(function(c){ c.topics.forEach(function(t){ total++; if(completedLessons[clsKey+'|'+s.title+'|'+c.title+'|'+t]) done++; }); });
+    var div=document.createElement('div'); div.className='bg-white rounded-[1.5rem] p-5 shadow';
+    div.innerHTML='<div class="rounded-2xl p-4 text-white text-center" style="background:'+s.color+'"><p class="text-4xl">'+s.emoji+'</p><h3 class="text-lg mt-1">'+s.title+'</h3><p class="text-xs opacity-90">'+cls.label+' • '+cls.age+'</p></div><p class="text-sm text-gray-500 mt-3">'+s.desc+'</p><p class="text-xs font-bold mt-2">'+s.chapters.length+' chapters • '+total+' lessons • '+done+' done</p><button onclick="openChapters(\''+clsKey+'\',\''+s.title.replace(/'/g,"")+'\')" class="grad-btn text-white px-4 py-2 rounded-full font-bold text-xs w-full mt-3">📖 View Chapters →</button>';
+    grid.appendChild(div);
+  });
+  updateProgress();
+}
+function filterSubject(t, btn){ currentFilter=t; document.querySelectorAll('#screen-learner [data-filter]').forEach(function(b){ b.classList.remove('active'); }); if(btn) btn.classList.add('active'); renderSubjects(); }
+// Use data-filter fallback: buttons in Batch 2 use onclick, so above is ok
+function openChapters(clsKey, subjTitle){
+  var cls=CURRICULUM[clsKey]; var subj=null; for(var i=0;i<cls.subjects.length;i++){ if(cls.subjects[i].title===subjTitle || cls.subjects[i].title.replace(/'/g,"")===subjTitle) subj=cls.subjects[i]; }
+  if(!subj) subj=cls.subjects[0];
+  currentSubject={clsKey:clsKey, subj:subj};
+  showEl('chaptersWrap'); hide('lessonsListWrap');
+  $id('chaptersTitle').textContent=cls.label+' — '+subj.title+' • '+subj.chapters.length+' Chapters';
+  var wrap=$id('chaptersList'); wrap.innerHTML='';
+  subj.chapters.forEach(function(ch, idx){
+    var done=ch.topics.filter(function(t){ return completedLessons[clsKey+'|'+subj.title+'|'+ch.title+'|'+t]; }).length;
+    var d=document.createElement('div'); d.className='border rounded-2xl p-4 flex gap-3 items-center';
+    d.innerHTML='<span class="text-3xl">'+subj.emoji+'</span><div class="flex-1"><p class="font-extrabold text-sm">'+ch.title+'</p><p class="text-xs text-gray-500">'+ch.term+' • '+ch.topics.length+' lessons • '+done+' done</p><p class="text-xs text-gray-400">'+ch.topics.slice(0,3).join(' • ')+'...</p></div><button onclick="openLessons('+idx+')" class="grad-btn text-white px-4 py-2 rounded-full font-bold text-xs">Open →</button>';
+    wrap.appendChild(d);
+  });
+  $id('chaptersWrap').scrollIntoView({behavior:'smooth'});
+}
+function openLessons(chapIdx){
+  var clsKey=currentSubject.clsKey, subj=currentSubject.subj, ch=subj.chapters[chapIdx];
+  currentChapter={clsKey:clsKey, subj:subj, chap:ch, chapIdx:chapIdx};
+  currentLessonList=ch.topics.map(function(t){ return {clsKey:clsKey, subj:subj, chap:ch, topic:t}; });
+  showEl('lessonsListWrap'); $id('lessonsListTitle').textContent=subj.title+' — '+ch.title+' • '+ch.topics.length+' Lessons';
+  var wrap=$id('lessonsList'); wrap.innerHTML='';
+  ch.topics.forEach(function(t, idx){
+    var done=completedLessons[clsKey+'|'+subj.title+'|'+ch.title+'|'+t];
+    var d=document.createElement('div'); d.className='border rounded-2xl p-4 flex gap-3 items-center';
+    d.innerHTML='<span class="text-3xl">'+(done?'✅':'📖')+'</span><div class="flex-1"><p class="font-extrabold text-sm">'+(idx+1)+'. '+t+'</p><p class="text-xs text-gray-500">'+ch.term+' • Teacher Ruby teaches like in class</p></div><button onclick="openLessonModalByIdx('+idx+')" class="grad-btn text-white px-4 py-2 rounded-full font-bold text-xs">'+(done?'Replay ↺':'Start →')+'</button>';
+    wrap.appendChild(d);
+  });
+  $id('lessonsListWrap').scrollIntoView({behavior:'smooth'});
+}
+function openLessonModalByIdx(idx){
+  var it=currentLessonList[idx]; var lesson=makeLesson(it.clsKey, it.subj, it.chap, it.topic, 0, idx);
+  currentLesson={clsKey:it.clsKey, subj:it.subj, chap:it.chap, topic:it.topic, idx:idx, lesson:lesson};
+  openLessonModalObj(lesson, it);
+}
+function openLessonModalObj(lesson, it){
+  $id('lessonModalClass').textContent=CLASS_LABEL[it.clsKey]+' • '+lesson.term+' • '+it.subj.title;
+  $id('lessonModalTitle').textContent=lesson.title;
+  $id('lessonModalChapter').textContent=lesson.chapter;
+  $id('lessonModalImg').src=lesson.img;
+  $id('lessonModalObj').textContent='🎯 '+lesson.obj;
+  $id('lessonModalWords').textContent='📖 New Words: '+lesson.words.split(",").slice(0,4).join(", ");
+  $id('lessonRubyText').textContent=lesson.ruby; lastRubyText=lesson.ruby;
+  var planEl=$id('lessonPlan'); planEl.innerHTML='';
+  lesson.plan.forEach(function(p){ var d=document.createElement('div'); d.className='bg-gray-50 rounded-2xl p-3 flex gap-3'; d.innerHTML='<p class="font-bold text-sm flex-1">'+p[0]+'</p><p class="text-sm text-gray-700 flex-1">'+p[1]+'</p>'; planEl.appendChild(d); });
+  var stepsEl=$id('lessonSteps'); stepsEl.innerHTML='';
+  lesson.steps.forEach(function(st,i){ var d=document.createElement('div'); d.className='bg-gray-50 rounded-2xl p-4 flex gap-3'; d.innerHTML='<span class="w-8 h-8 rounded-full bg-purple-600 text-white flex items-center justify-center font-extrabold flex-shrink-0">'+(i+1)+'</span><p class="text-sm text-gray-700">'+st+'</p>'; stepsEl.appendChild(d); });
+  $id('lessonQuestions').textContent=lesson.questions;
+  $id('lessonActivity').textContent=lesson.activity;
+  $id('lessonHomework').textContent=lesson.homework;
+  var quizEl=$id('lessonQuiz'); quizEl.innerHTML='';
+  lesson.quiz.forEach(function(q,qi){ var qDiv=document.createElement('div'); qDiv.className='bg-white border rounded-2xl p-4'; qDiv.innerHTML='<p class="font-bold text-sm">Q'+(qi+1)+'. '+q.q+'</p><div class="flex gap-2 mt-2 flex-wrap">'+q.opts.map(function(o,oi){ return '<button onclick="answerQuiz('+qi+','+oi+',this)" class="quiz-opt bg-gray-100 px-4 py-2 rounded-full font-bold text-xs">'+o+'</button>'; }).join('')+'</div><p id="quizFeedback'+qi+'" class="text-xs mt-2 font-bold"></p>'; quizEl.appendChild(qDiv); });
+  $id('lessonQuizMsg').textContent=''; $id('completeBtn').textContent='✅ I Finished! Give Me Stars ⭐';
+  $id('lessonModal').classList.remove('hidden'); document.body.style.overflow='hidden';
+  if(voiceOn) speakLesson();
+}
+function closeLessonModal(){ $id('lessonModal').classList.add('hidden'); document.body.style.overflow=''; if(window.speechSynthesis) speechSynthesis.cancel(); }
+function speakLesson(){ if(!voiceOn) return; var orb=$id('lessonRubyOrb'); if(orb){ orb.classList.add('talking'); setTimeout(function(){orb.classList.remove('talking')},2000); } if(window.speechSynthesis){ speechSynthesis.cancel(); var u=new SpeechSynthesisUtterance(lastRubyText); u.rate=.85; u.pitch=rubyVoice==='woman'?1.3:.7; speechSynthesis.speak(u); } }
+function speakSlow(){ if(window.speechSynthesis){ speechSynthesis.cancel(); var u=new SpeechSynthesisUtterance(lastRubyText); u.rate=.6; u.pitch=rubyVoice==='woman'?1.3:.7; speechSynthesis.speak(u); } showToast('🐢 Slower — Teacher repeats slowly'); }
+function answerQuiz(qi, oi, btn){
+  var lesson=currentLesson.lesson; var correct=lesson.quiz[qi].ans; var fb=$id('quizFeedback'+qi);
+  var parent=btn.parentElement; var opts=parent.querySelectorAll('.quiz-opt'); for(var i=0;i<opts.length;i++){ opts[i].classList.remove('correct','wrong'); opts[i].disabled=true; }
+  if(oi===correct){ btn.classList.add('correct'); fb.textContent='✅ Correct! Well done!'; fb.style.color='green'; showToast('✅ Correct!'); }
+  else { btn.classList.add('wrong'); fb.textContent='❌ Try again — Correct: '+lesson.quiz[qi].opts[correct]; fb.style.color='red'; }
+}
+function completeLesson(){
+  if(!currentLesson) return;
+  var key=currentLesson.clsKey+'|'+currentLesson.subj.title+'|'+currentLesson.chap.title+'|'+currentLesson.topic;
+  var already=completedLessons[key]; completedLessons[key]=true;
+  if(!already){ stars+=5; $id('starCountTop').textContent=stars; }
+  $id('lessonQuizMsg').textContent=already?'✅ Already completed — Replay for fun!':'🎉 Completed! +5 stars! You are shining!';
+  $id('completeBtn').textContent='✅ Completed! +5 Stars ⭐';
+  updateProgress(); renderSubjects();
+  if(currentRole==='parent') loadChild(currentUser.child);
+  showToast('🎉 Lesson completed! +5 stars!');
+}
+function prevLesson(){ if(!currentLesson) return; var n=(currentLesson.idx-1+currentLessonList.length)%currentLessonList.length; openLessonModalByIdx(n); }
+function nextLesson(){ if(!currentLesson) return; var n=(currentLesson.idx+1)%currentLessonList.length; openLessonModalByIdx(n); }
+function updateProgress(){
+  var clsKey=getClsKey(); var total=countLessonsForClass(clsKey); var done=0;
+  Object.keys(completedLessons).forEach(function(k){ if(k.indexOf(clsKey+'|')===0) done++; });
+  $id('progressText').textContent=done+' / '+total+' lessons in '+CLASS_LABEL[clsKey];
+  $id('progressPct').textContent=Math.round(done/Math.max(1,total)*100)+'%';
+  $id('progressBar').style.width=Math.max(2,done/Math.max(1,total)*100)+'%';
+  $id('totalLessonsLabel').textContent=totalLessons()+' lessons total • '+total+' in '+CLASS_LABEL[clsKey];
+  var lvl=done<10?'Level 1 • Little Star':done<30?'Level 2 • Bright Star':done<60?'Level 3 • Super Star':'Level 4 • Ruby Champion 🏆';
+  $id('levelLabel').textContent=lvl;
+}
+function searchLessons(q){
+  var box=$id('searchResults'); if(!q || q.length<2){ box.classList.add('hidden'); return; }
+  q=q.toLowerCase(); var out=[];
+  Object.keys(CURRICULUM).forEach(function(clsKey){
+    CURRICULUM[clsKey].subjects.forEach(function(s){
+      s.chapters.forEach(function(ch){
+        ch.topics.forEach(function(t){
+          if(t.toLowerCase().indexOf(q)>-1 || s.title.toLowerCase().indexOf(q)>-1 || ch.title.toLowerCase().indexOf(q)>-1){
+            out.push({clsKey:clsKey, subj:s, chap:ch, topic:t});
+          }
+        });
+      });
+    });
+  });
+  box.classList.remove('hidden');
+  if(out.length===0){ box.innerHTML='<p class="font-bold">No results for "'+q+'". Try: Maize, Computer, Counting, Shona, Water.</p>'; return; }
+  box.innerHTML='<p class="font-bold">'+out.length+' results for "'+q+'"</p>'+out.slice(0,20).map(function(o,i){ return '<div class="border rounded-xl p-3 mt-2 flex justify-between gap-2"><div><p class="font-bold text-sm">'+o.topic+'</p><p class="text-xs text-gray-500">'+CLASS_LABEL[o.clsKey]+' • '+o.subj.title+' • '+o.chap.title+'</p></div><button onclick="openSearchResult(\''+o.clsKey+'\',\''+o.subj.title.replace(/\'/g,"")+'\',\''+o.chap.title.replace(/\'/g,"")+'\',\''+o.topic.replace(/\'/g,"").replace(/"/g,"")+'\')" class="grad-btn text-white px-3 py-1.5 rounded-full font-bold text-xs">Open →</button></div>'; }).join('');
+}
+function openSearchResult(clsKey, subjTitle, chapTitle, topic){
+  var cls=CURRICULUM[clsKey]; var subj=null, chap=null;
+  cls.subjects.forEach(function(s){ if(s.title.replace(/'/g,"")===subjTitle) subj=s; });
+  if(!subj) return; subj.chapters.forEach(function(c){ if(c.title.replace(/'/g,"")===chapTitle) chap=c; });
+  if(!chap) return;
+  currentSubject={clsKey:clsKey, subj:subj}; currentChapter={clsKey:clsKey, subj:subj, chap:chap};
+  currentLessonList=chap.topics.map(function(t){ return {clsKey:clsKey, subj:subj, chap:chap, topic:t}; });
+  var idx=chap.topics.indexOf(topic); if(idx<0){ chap.topics.forEach(function(t,i){ if(t.replace(/'/g,"").replace(/"/g,"")===topic) idx=i; }); }
+  if(idx<0) idx=0; openLessonModalByIdx(idx);
+}
+function continueLesson(){
+  var keys=Object.keys(completedLessons);
+  if(keys.length===0){ showToast('👋 Start your first lesson below!'); return; }
+  showToast('⭐ You have done '+keys.length+' lessons. Keep going — pick a new lesson below!');
+  $id('subjectsGrid').scrollIntoView({behavior:'smooth'});
+}
+// ===== GAMES / RUBY / LIVE =====
+function playGame(type){
+  showLearnerTab('games'); var area=$id('gameArea'); area.classList.remove('hidden'); $id('drawArea').classList.add('hidden');
+  if(type==='counting') area.innerHTML='<h3 class="text-2xl font-extrabold">🍎 How many? 🍎🍎🍎</h3><div class="flex gap-2 justify-center mt-4"><button onclick="gameAnswer(2)" class="bg-gray-100 px-6 py-3 rounded-full font-bold">2</button><button onclick="gameAnswer(3)" class="bg-green-500 text-white px-6 py-3 rounded-full font-bold">3 ✅</button><button onclick="gameAnswer(4)" class="bg-gray-100 px-6 py-3 rounded-full font-bold">4</button></div><p id="gameMsg" class="mt-3 text-sm"></p>';
+  if(type==='abc') area.innerHTML='<h3 class="text-2xl font-extrabold">🔤 Pop A!</h3><div class="flex gap-2 justify-center mt-4"><button onclick="gameAnswer(3)" class="bg-pink-500 text-white px-6 py-3 rounded-full font-bold text-xl">A ✅</button><button onclick="gameAnswer(1)" class="bg-gray-100 px-6 py-3 rounded-full font-bold text-xl">B</button><button onclick="gameAnswer(1)" class="bg-gray-100 px-6 py-3 rounded-full font-bold text-xl">C</button></div><p id="gameMsg" class="mt-3 text-sm"></p>';
+  if(type==='ict') area.innerHTML='<h3 class="text-2xl font-extrabold">💻 Which is Mouse?</h3><div class="flex gap-2 justify-center mt-4"><button onclick="gameAnswer(1)" class="bg-white border p-4 rounded-2xl">⌨️ Keyboard</button><button onclick="gameAnswer(3)" class="bg-white border p-4 rounded-2xl">🖱️ Mouse ✅</button><button onclick="gameAnswer(1)" class="bg-white border p-4 rounded-2xl">🖥️ Screen</button></div><p id="gameMsg" class="mt-3 text-sm"></p>';
+  if(type==='shapes') area.innerHTML='<h3 class="text-2xl font-extrabold">🔷 Find Circle!</h3><div class="flex gap-2 justify-center mt-4 text-4xl"><button onclick="gameAnswer(3)" class="bg-white p-4 rounded-2xl shadow">🔴 ✅</button><button onclick="gameAnswer(1)" class="bg-white p-4 rounded-2xl shadow">🟦</button><button onclick="gameAnswer(1)" class="bg-white p-4 rounded-2xl shadow">⭐</button></div><p id="gameMsg" class="mt-3 text-sm"></p>';
+  area.scrollIntoView({behavior:'smooth'});
+}
+function gameAnswer(n){ var m=$id('gameMsg'); if(n===3){ m.textContent='🎉 Correct! Well done!'; stars+=1; $id('starCountTop').textContent=stars; showToast('⭐ +1 Star!'); } else { m.textContent='Try again! Ruby believes in you! 💪'; } }
+function openDraw(){ showLearnerTab('games'); var d=$id('drawArea'); d.classList.remove('hidden'); $id('gameArea').classList.add('hidden'); var c=$id('drawCanvas'); drawCtx=c.getContext('2d'); drawCtx.lineWidth=5; drawCtx.lineCap='round'; drawCtx.strokeStyle='#FF2E7E'; if(!c.dataset.bound){ c.dataset.bound='1'; var pos=function(e){ var r=c.getBoundingClientRect(); var t=e.touches?e.touches[0]:e; return {x:t.clientX-r.left, y:t.clientY-r.top}; }; c.addEventListener('mousedown',function(e){drawing=true; var p=pos(e); drawCtx.beginPath(); drawCtx.moveTo(p.x,p.y);}); c.addEventListener('mousemove',function(e){ if(!drawing) return; var p=pos(e); drawCtx.lineTo(p.x,p.y); drawCtx.stroke(); }); window.addEventListener('mouseup',function(){drawing=false}); c.addEventListener('touchstart',function(e){e.preventDefault(); drawing=true; var p=pos(e); drawCtx.beginPath(); drawCtx.moveTo(p.x,p.y);},{passive:false}); c.addEventListener('touchmove',function(e){e.preventDefault(); if(!drawing) return; var p=pos(e); drawCtx.lineTo(p.x,p.y); drawCtx.stroke();},{passive:false}); c.addEventListener('touchend',function(){drawing=false}); } showToast('🎨 Draw letter A!'); }
+function clearDraw(){ var c=$id('drawCanvas'); drawCtx.clearRect(0,0,c.width,c.height); $id('drawMsg').textContent=''; }
+function checkDraw(){ $id('drawMsg').textContent='🎉 Beautiful! Ruby loves it!'; stars+=1; $id('starCountTop').textContent=stars; }
+function setRubyVoice(v){ rubyVoice=v; $id('rubyVoiceLabel').textContent=v==='woman'?'🎙️ Ruby Woman':'🎙️ Ruby Man'; showToast(v==='woman'?'👩 Ruby Woman ON':'👨 Ruby Man ON'); }
+function talkRuby(){ $id('rubyChat').classList.remove('hidden'); var msgs=rubyVoice==='woman'?['Hi little star! I am Ruby Woman! Let us count: 1, 2, 3... You are shining!','Well done! You are so smart! Let us learn ABC next!']:['Yo explorer! I am Ruby Man! Let us blast off! 1, 2, 3... GO!','Awesome! You did it! High five!']; var m=msgs[Math.floor(Math.random()*msgs.length)]; $id('rubyChatText').textContent=m; lastRubyText=m; speakRuby(); }
+function rubyTeach(t){ var txt=t==='counting'?'Counting: 1 apple, 2 apples, 3 apples... 1+2=3! Say it... 1... 2... 3! You got it!':t==='abc'?'ABC: A for Apple, B for Butterfly, C for Cat! Sing: A, B, C...!':'Shona: Mhoro! Mhoro means Hello! Say it: Mhoro! Amai means Mother. Baba means Father. Well done!'; $id('rubyChat').classList.remove('hidden'); $id('rubyChatText').textContent=txt; lastRubyText=txt; speakRuby(); }
+function rubyTopic(topic){ showLearnerTab('ruby'); var txt='Let\'s learn '+topic+', word-for-word. First listen... '+topic+'... Now repeat slowly... '+topic+'... Perfect! You are shining!'; $id('rubyChat').classList.remove('hidden'); $id('rubyChatText').textContent=txt; lastRubyText=txt; speakRuby(); }
+function rubyStory(){ var txt='Once upon a time, there was a little light named Ruby... She lived in Zaka, and she loved to learn. Every night, she counted stars: 1 star, 2 stars, 3 stars... and fell asleep smiling. Good night, little light.'; showLearnerTab('ruby'); $id('rubyChat').classList.remove('hidden'); $id('rubyChatText').textContent=txt; lastRubyText=txt; speakRuby(); }
+function speakRuby(){ if(!voiceOn) return; var orb=$id('rubyOrb'); if(orb){ orb.classList.add('talking'); setTimeout(function(){orb.classList.remove('talking')},2500); } if(window.speechSynthesis){ speechSynthesis.cancel(); var u=new SpeechSynthesisUtterance(lastRubyText); u.rate=.85; u.pitch=rubyVoice==='woman'?1.3:.7; speechSynthesis.speak(u); } }
+function startLive(){ var room=$id('liveRoom').value.trim()||'ruby-academy-live'; $id('liveBox').classList.remove('hidden'); $id('jitsiFrame').src='https://meet.jit.si/'+encodeURIComponent(room); showToast('🔴 Live Started — FREE!'); }
+function stopLive(){ $id('jitsiFrame').src=''; $id('liveBox').classList.add('hidden'); showToast('⏹️ Live Ended'); }
+function joinLiveAsStudent(){ var room=$id('liveRoom')?$id('liveRoom').value.trim():'ruby-academy-ecdb-counting'; $id('studentLiveBox').classList.remove('hidden'); $id('studentJitsi').src='https://meet.jit.si/'+encodeURIComponent(room||'ruby-academy-ecdb-counting'); showToast('👀 Joining Live...'); }
+function leaveLiveStudent(){ $id('studentJitsi').src=''; $id('studentLiveBox').classList.add('hidden'); showToast('👋 Left Live'); }
+function postLesson(){ var t=$id('lessonTitle').value; if(!t){ showToast('Type lesson title'); return; } lessonCount++; $id('lessonCount').textContent=lessonCount+'+'; $id('postedLessons').innerHTML+='<div class="bg-green-50 border rounded-xl p-3">✅ <b>'+t+'</b> • Posted!</div>'; $id('lessonTitle').value=''; showToast('📝 Lesson Posted!'); }
+function postAssignment(){ var t=$id('assignTitle').value; if(!t){ showToast('Type assignment'); return; } $id('postedAssign').innerHTML+='<div class="bg-blue-50 border rounded-xl p-3">✅ <b>'+t+'</b> • Uploaded!</div>'; $id('assignTitle').value=''; showToast('📚 Assignment Uploaded!'); }
+function renderTeacherSyllabus(){
+  var el=$id('teacherSyllabus'); if(!el) return; var html='';
+  Object.keys(CURRICULUM).forEach(function(k){
+    html+='<p class="font-extrabold mt-3">'+CURRICULUM[k].label+' — '+CURRICULUM[k].subjects.length+' subjects • '+countLessonsForClass(k)+' lessons</p>';
+    CURRICULUM[k].subjects.forEach(function(s){ html+='<div class="border rounded-xl p-3 flex justify-between"><div><p class="font-bold text-sm">'+s.emoji+' '+s.title+'</p><p class="text-xs text-gray-500">'+s.chapters.length+' chapters</p></div><span class="bg-purple-100 px-3 py-1 rounded-full text-xs font-bold">'+s.chapters.reduce(function(a,c){return a+c.topics.length},0)+' lessons</span></div>'; });
+  });
+  el.innerHTML=html;
+}
+function loadChild(name){
+  var data=name==='Amy'?{name:'Amy',cls:'ECD B',age:5,progress:82,stars:145,homework:'Draw 5 Apples 🍎',next:'Counting to 20',msg:'Amy is shining! She counts to 15 alone!'}:{name:'Tadiwa',cls:'Grade 1',age:6,progress:68,stars:98,homework:'Write A, B, C',next:'Reading My First Words',msg:'Tadiwa is improving! Help him read 10 mins at home.'};
+  $id('childCard').innerHTML='<div class="flex gap-4 bg-gradient-to-r from-pink-100 to-purple-100 rounded-2xl p-4"><p class="text-5xl">'+(name==='Amy'?'👧':'👦')+'</p><div class="flex-1"><p class="font-extrabold text-xl">'+data.name+' • '+data.cls+' • '+data.age+' years</p><p class="text-sm text-gray-600">'+data.msg+'</p><div class="w-full bg-white rounded-full h-3 mt-2 overflow-hidden"><div class="h-3 rounded-full" style="width:'+data.progress+'%;background:linear-gradient(90deg,#FF2E7E,#7C5CFF)"></div></div><p class="text-xs mt-1 font-bold">Progress: '+data.progress+'% • ⭐ '+data.stars+' • Next: '+data.next+' • Done in this session: '+Object.keys(completedLessons).length+'</p></div></div>';
+  $id('childLessonsDone').innerHTML=Object.keys(completedLessons).length===0?'<span class="bg-gray-100 px-3 py-1 rounded-full text-xs font-bold">No lessons yet in this session</span>':Object.keys(completedLessons).map(function(k){ return '<span class="bg-green-100 px-3 py-1 rounded-full text-xs font-bold">✅ '+k.split('|')[3]+'</span>'; }).join('');
+  $id('parentHomework').innerHTML='<div class="bg-white border rounded-2xl p-4 flex justify-between gap-3"><div><p class="font-bold">📝 '+data.homework+'</p><p class="text-xs text-gray-500">From: Sir Sungai Nixon • Due: Tomorrow</p></div><button onclick="markHomework(this)" class="bg-green-500 text-white px-4 py-2 rounded-full font-bold text-xs">Mark Done ✅</button></div>';
+}
+function markHomework(btn){ if(btn){ btn.textContent='✅ Done!'; btn.style.background='#00D68F'; } showToast('✅ Homework done!'); }
+function sendParentMsg(){ var m=$id('parentMsg').value; if(!m){ showToast('Type message first'); return; } $id('parentMsgDone').classList.remove('hidden'); $id('parentMsg').value=''; showToast('💬 Message sent!'); }
+function openWa(){ $id('waPopup').classList.remove('hidden'); }
+function closeWa(){ $id('waPopup').classList.add('hidden'); }
+function sendWaEnrol(e){ e.preventDefault(); var p=$id('waParent').value, ch=$id('waChild').value, cl=$id('waClass').value, ph=$id('waPhone').value; window.open('https://wa.me/263774296701?text='+encodeURIComponent('Hello Ruby Academy! Parent: '+p+' Child: '+ch+' Class: '+cl+' Phone: '+ph),'_blank'); showToast('✅ Opening WhatsApp...'); setTimeout(closeWa,800); }
+// ===== INIT =====
+buildCurriculum();
+lessonCount=totalLessons();
+document.addEventListener('DOMContentLoaded', function(){
+  var lm=$id('lessonModal'); if(lm) lm.addEventListener('click', function(e){ if(e.target.id==='lessonModal') closeLessonModal(); });
+  var wa=$id('waPopup'); if(wa) wa.addEventListener('click', function(e){ if(e.target.id==='waPopup') closeWa(); });
+  if($id('lessonCount')) $id('lessonCount').textContent=lessonCount+'+';
+  if($id('totalLessonsLabel')) $id('totalLessonsLabel').textContent=lessonCount+' lessons total';
+  pickRole('learner'); setAuth('login');
+  console.log('RUBY READY - Total lessons:', lessonCount);
+});
+</script>
+<!-- PATCH - FIX TEACHER SCREEN NOT SWITCHING - PASTE BEFORE </body> -->
+<style>
+.hidden{ display:none !important; }
+#screen-login.hidden{ display:none !important; }
+</style>
+<script>
+// Override login/logout with forced display - fixes stuck login screen
+var _oldLoginAs = loginAs;
+loginAs = function(role){
+  // Run old login first (checks password, shows toast)
+  var beforeRole = currentRole;
+  _oldLoginAs(role);
+  // Force switch after 100ms - even if hide() failed
+  setTimeout(function(){
+    var loginEl = document.getElementById('screen-login');
+    var world = document.getElementById('worldBg');
+    var appBar = document.getElementById('appBar');
+    var target = document.getElementById('screen-'+role);
+    // If toast said logged in but we are still on login, force it
+    if(loginEl && target){
+      // Check if loginAs actually succeeded - it sets appBarSub to LOGGED IN
+      var sub = document.getElementById('appBarSub');
+      if(sub && sub.textContent.indexOf('LOGGED IN') > -1){
+        loginEl.style.display = 'none';
+        loginEl.classList.add('hidden');
+        if(world) world.style.display = 'none';
+        if(appBar){ appBar.style.display = 'block'; appBar.classList.remove('hidden'); }
+        ['screen-learner','screen-teacher','screen-parent'].forEach(function(id){
+          var el = document.getElementById(id);
+          if(el){ el.style.display = 'none'; el.classList.add('hidden'); }
+        });
+        target.style.display = 'block';
+        target.classList.remove('hidden');
+        document.body.style.background = '#F3E8FF';
+        document.body.style.overflow = 'auto';
+        window.scrollTo(0,0);
+        console.log('PATCH: Forced switch to', role);
+      }
+    }
+  }, 150);
+};
+var _oldLogout = logout;
+logout = function(){
+  _oldLogout();
+  setTimeout(function(){
+    var loginEl = document.getElementById('screen-login');
+    var world = document.getElementById('worldBg');
+    if(loginEl){ loginEl.style.display = 'flex'; loginEl.classList.remove('hidden'); }
+    if(world) world.style.display = 'block';
+    ['screen-learner','screen-teacher','screen-parent'].forEach(function(id){
+      var el = document.getElementById(id);
+      if(el){ el.style.display = 'none'; el.classList.add('hidden'); }
+    });
+    var appBar = document.getElementById('appBar');
+    if(appBar){ appBar.style.display = 'none'; appBar.classList.add('hidden'); }
+    document.body.style.background = '#7C5CFF';
+    document.body.style.overflow = 'hidden';
+  }, 100);
+};
+</script>
+<!-- PATCH - FIX PARENT LINK TO REAL CHILD - PASTE BEFORE </body> -->
+<script>
+// Fix duplicate ID: dashboard label gets a new ID
+(function(){
+  var labels = document.querySelectorAll('#parentChildName');
+  // labels[0] = SignUp input, labels[1] = dashboard <b> - rename dashboard one
+  if(labels.length > 1){
+    labels[1].id = 'parentChildNameLabel';
+  }
+})();
+
+// Override loadChild - use REAL child name + class, not Amy/Tadiwa
+loadChild = function(name){
+  // Get real child info from saved account
+  var accounts = {};
+  try{ accounts = JSON.parse(localStorage.getItem('ruby_accounts')||'{}'); }catch(e){}
+  var childName = name || currentUser.child || 'Ruby Student';
+  var childCls = 'ECD B';
+  var childAge = 5;
+  // Find parent account that owns this child to get real class
+  Object.keys(accounts).forEach(function(k){
+    if(accounts[k] && accounts[k].child === childName){
+      if(accounts[k].childCls) childCls = accounts[k].childCls;
+    }
+    if(accounts[k] && accounts[k].role === 'learner' && accounts[k].name === childName){
+      if(accounts[k].cls) childCls = accounts[k].cls;
+    }
+  });
+  // Also use currentUser.cls if set
+  if(currentUser.childCls) childCls = currentUser.childCls;
+  // Age guess from class
+  var ageMap = {'ECD A':4,'ECD B':5,'Grade 1':6,'Grade 2':7};
+  if(ageMap[childCls]) childAge = ageMap[childCls];
+
+  // Fix dashboard label
+  var label = document.getElementById('parentChildNameLabel') || document.getElementById('parentChildName');
+  if(label) label.textContent = childName;
+  var greet = document.getElementById('parentGreet');
+  if(greet) greet.textContent = currentUser.name;
+
+  // Real progress from completed lessons for THIS child
+  var doneCount = Object.keys(completedLessons).length;
+  // Homework based on class - not hardcoded Tadiwa
+  var homework = childCls === 'ECD A' ? 'Draw an Apple 🍎' :
+                 childCls === 'ECD B' ? 'Draw 5 Apples 🍎 + Count to 10' :
+                 childCls === 'Grade 1' ? 'Write A, B, C + Count to 20' : 'Write a Sentence + 2x Table';
+  var nextLesson = childCls === 'ECD A' ? 'Letters A-E' :
+                   childCls === 'ECD B' ? 'Counting to 20' :
+                   childCls === 'Grade 1' ? 'Reading My First Words' : 'Place Value';
+  var emoji = childName.toLowerCase().indexOf('amy') > -1 ? '👧' : '🧒';
+  var msg = doneCount === 0 ? childName + ' has not started yet — tap Learner Zone to start!' : childName + ' is shining! Keep going!';
+
+  var card = document.getElementById('childCard');
+  if(card){
+    card.innerHTML = '<div class="flex gap-4 bg-gradient-to-r from-pink-100 to-purple-100 rounded-2xl p-4"><p class="text-5xl">'+emoji+'</p><div class="flex-1"><p class="font-extrabold text-xl">'+childName+' • '+childCls+' • '+childAge+' years</p><p class="text-sm text-gray-600">'+msg+'</p><div class="w-full bg-white rounded-full h-3 mt-2 overflow-hidden"><div class="h-3 rounded-full" style="width:'+(doneCount>0?Math.min(100,doneCount*5):5)+'%;background:linear-gradient(90deg,#FF2E7E,#7C5CFF)"></div></div><p class="text-xs mt-1 font-bold">Lessons done in this session: '+doneCount+' • ⭐ '+(128+doneCount*5)+' stars • Next: '+nextLesson+'</p></div></div>';
+  }
+  var doneEl = document.getElementById('childLessonsDone');
+  if(doneEl){
+    doneEl.innerHTML = doneCount === 0 ? '<span class="bg-gray-100 px-3 py-1 rounded-full text-xs font-bold">No lessons yet — '+childName+' should login as Learner and start!</span>' : Object.keys(completedLessons).map(function(k){ return '<span class="bg-green-100 px-3 py-1 rounded-full text-xs font-bold">✅ '+k.split('|')[3]+'</span>'; }).join('');
+  }
+  var hw = document.getElementById('parentHomework');
+  if(hw){
+    hw.innerHTML = '<div class="bg-white border rounded-2xl p-4 flex justify-between gap-3"><div><p class="font-bold">📝 '+homework+'</p><p class="text-xs text-gray-500">From: Sir Sungai Nixon • For: '+childName+' • Due: Tomorrow</p></div><button onclick="markHomework(this)" class="bg-green-500 text-white px-4 py-2 rounded-full font-bold text-xs">Mark Done ✅</button></div>';
+  }
+  // Also fix top bar to be sure
+  var sub = document.getElementById('appBarSub');
+  if(sub) sub.textContent = '✅ LOGGED IN as Parent • ' + currentUser.name + ' • Child: ' + childName;
+  console.log('PATCH: Parent now linked to real child:', childName, childCls);
+};
+
+// Also fix Parent Sign Up to save child class correctly
+var _oldLoginAs2 = loginAs;
+loginAs = function(role){
+  // If signing up as parent, save childCls into currentUser BEFORE old login runs
+  if(role === 'parent' && typeof authMode !== 'undefined' && authMode === 'signup'){
+    var cn = document.getElementById('parentChildName');
+    // cn here is the input (first one) - keep it
+  }
+  _oldLoginAs2(role);
+  // After login, re-run loadChild with REAL child
+  setTimeout(function(){
+    if(role === 'parent'){
+      loadChild(currentUser.child);
+    }
+  }, 200);
+};
+</script>
+<script>
+// LANDING PAGE LOGIC
+function showLanding(){
+  var lp = document.getElementById('landingPage');
+  var login = document.getElementById('screen-login');
+  var world = document.getElementById('worldBg');
+  if(lp) lp.style.display = 'block';
+  if(login){ login.style.display = 'none'; login.classList.add('hidden'); }
+  // Keep world background visible behind landing
+  if(world) world.style.display = 'block';
+  document.body.style.background = '#7C5CFF';
+  document.body.style.overflow = 'auto';
+  window.scrollTo(0,0);
+}
+function hideLanding(){
+  var lp = document.getElementById('landingPage');
+  if(lp) lp.style.display = 'none';
+}
+function goToLogin(){
+  hideLanding();
+  var login = document.getElementById('screen-login');
+  if(login){ login.style.display = 'flex'; login.classList.remove('hidden'); }
+  if(typeof setAuth === 'function') setAuth('login');
+  if(typeof pickRole === 'function') pickRole('learner');
+  window.scrollTo(0,0);
+}
+function goToSignup(){
+  hideLanding();
+  var login = document.getElementById('screen-login');
+  if(login){ login.style.display = 'flex'; login.classList.remove('hidden'); }
+  if(typeof setAuth === 'function') setAuth('signup');
+  if(typeof pickRole === 'function') pickRole('parent');
+  window.scrollTo(0,0);
+  if(typeof showToast === 'function') showToast('✨ SIGN UP — Parent creates Parent + Child together!');
+}
+// Show landing on first load, NOT login
+var _oldLogout2 = logout;
+logout = function(){
+  _oldLogout2();
+  setTimeout(showLanding, 150);
+};
+// Override initial load: show landing instead of login
+document.addEventListener('DOMContentLoaded', function(){
+  setTimeout(showLanding, 50);
+});
+</script>
+</body>
+</html>
