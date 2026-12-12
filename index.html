@@ -50,16 +50,16 @@
   #topBar{position:sticky; top:8px; z-index:50; padding-left:8px; padding-right:8px; padding-top:6px; transition:transform .35s ease, opacity .35s ease; overflow:visible;}
   #topBar.hide-top{transform:translateY(-120%); opacity:0; pointer-events:none;}
   #topBar header{overflow:visible;}
-  /* MOBILE NAV - CIRCLES LEFT, ORBIT BADGE FAR RIGHT, BIGGER */
-  .mobile-nav{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; width:100%; overflow:visible; padding-top:6px; padding-bottom:6px;}
-  .mobile-left{display:flex; flex-wrap:wrap; align-items:center; gap:7px; flex:1; min-width:0;}
+  /* MOBILE NAV - ALL TOGETHER, CENTRED, ORBIT CLOSE TO OTHERS */
+  .mobile-nav{display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:7px; width:100%; overflow:visible; padding-top:8px; padding-bottom:6px; padding-left:2px; padding-right:2px;}
+  .mobile-left{display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:7px; flex:0 1 auto;}
   .mobile-nav .m-btn{width:40px; height:40px; min-width:40px; min-height:40px; border-radius:50%; font-size:18px; line-height:1; display:flex; align-items:center; justify-content:center; padding:0; border:2px solid white; box-shadow:0 4px 10px rgba(0,0,0,.15); cursor:pointer; animation:circleBounce 2.4s ease-in-out infinite; transition:transform .2s; flex-shrink:0;}
   .mobile-nav .m-btn:active{transform:scale(.88);}
   .mobile-nav .m-btn:hover{transform:scale(1.15);}
   @keyframes circleBounce{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-4px) scale(1.06)}}
-  /* ORBIT BADGE - FAR RIGHT, BIGGER THAN OTHERS, WORDS CIRCLING ICON, NEW COLOUR: NAVY + GOLD */
-  .orbit-wrap{margin-left:auto; flex-shrink:0; padding-right:2px;}
-  .orbit-btn{width:68px; height:68px; min-width:68px; min-height:68px; border-radius:50%; position:relative; display:flex; align-items:center; justify-content:center; cursor:pointer; border:none; padding:0; background:#2B2D5C; box-shadow:0 0 0 3px #FFD93D, 0 10px 22px rgba(43,45,92,.45); animation:orbitBounce 2.2s ease-in-out infinite; flex-shrink:0; overflow:visible;}
+  /* ORBIT BADGE - CLOSE TO OTHERS, BIGGER, NAVY+GOLD, WITH NEW TAG */
+  .orbit-wrap{flex-shrink:0; position:relative; padding-top:6px; padding-right:10px; margin-left:2px;}
+  .orbit-btn{width:66px; height:66px; min-width:66px; min-height:66px; border-radius:50%; position:relative; display:flex; align-items:center; justify-content:center; cursor:pointer; border:none; padding:0; background:#2B2D5C; box-shadow:0 0 0 3px #FFD93D, 0 10px 22px rgba(43,45,92,.45); animation:orbitBounce 2.2s ease-in-out infinite; flex-shrink:0; overflow:visible;}
   .orbit-btn:active{transform:scale(.92);}
   @keyframes orbitBounce{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-5px) scale(1.05)}}
   .orbit-svg{position:absolute; inset:0; width:100%; height:100%; animation:spinSlow 14s linear infinite;}
@@ -67,7 +67,7 @@
   .orbit-svg text{font-family:'Poppins',sans-serif; font-size:10.5px; font-weight:900; letter-spacing:1.8px; fill:#FFD93D;}
   .orbit-center{position:absolute; width:36px; height:36px; border-radius:50%; background:white; display:flex; align-items:center; justify-content:center; overflow:hidden; box-shadow:0 4px 10px rgba(0,0,0,.25); border:2px solid #FFD93D; z-index:2;}
   .orbit-center img{width:100%; height:100%; object-fit:cover; display:block;}
-  .orbit-center span{font-size:20px; line-height:1;}
+  .orbit-new{position:absolute; top:-4px; right:-6px; background:#FFD93D; color:#2B2D5C; font-size:8px; font-weight:900; letter-spacing:.3px; padding:3px 7px; border-radius:999px; box-shadow:0 3px 8px rgba(0,0,0,.3); border:2px solid white; z-index:5; animation:wiggle 1.5s ease-in-out infinite; white-space:nowrap; line-height:1.2;}
   .hero-actions{display:flex; flex-wrap:wrap; gap:10px; align-items:stretch;}
   .hero-actions .hero-row{display:flex; gap:10px; width:100%;}
   .hero-actions .hero-row > *{flex:1;}
@@ -116,7 +116,7 @@
   body.calm-mode{background:#F5F1E8!important;}
   body.calm-mode .grad-btn{background:#A8C5B5!important; box-shadow:none!important;}
   @media(max-width:1024px){ .logo-img{width:42px;height:42px;} .enrol-btn{padding:8px 12px !important; font-size:11px !important;} }
-  @media(max-width:768px){ .hero-img-wrap{height:260px;} .ruby-img-wrap{height:230px;} h1{font-size:2.2rem !important; line-height:1.1 !important;} .wa-label{display:none;} #waPopup{padding:10px;} .wa-card{max-width:320px; max-height:76vh; border-radius:1rem;} .hero-actions{flex-direction:column;} .hero-actions .hero-row{flex-direction:column;} .hero-actions .hero-row > *{width:100%;} .ruby-combo .talk-part{padding:13px 10px; font-size:13.5px;} .hero-portal-btn{font-size:14px !important; padding:13px 16px !important;} .voice-row{display:grid !important; grid-template-columns:1fr 1fr; gap:8px;} .voice-row button{width:100%; padding:9px 4px !important; font-size:11px !important;} .ruby-actions button{padding:11px 8px !important; font-size:12.5px !important;} .wa-btn{width:54px;height:54px; bottom:16px; right:12px;} .wa-btn svg{width:28px;height:28px;} .mobile-nav .m-btn{width:38px;height:38px;min-width:38px;min-height:38px;font-size:17px;} .orbit-btn{width:62px;height:62px;min-width:62px;min-height:62px;} .orbit-center{width:32px;height:32px;} .orbit-svg text{font-size:10px; letter-spacing:1.5px;} }
+  @media(max-width:768px){ .hero-img-wrap{height:260px;} .ruby-img-wrap{height:230px;} h1{font-size:2.2rem !important; line-height:1.1 !important;} .wa-label{display:none;} #waPopup{padding:10px;} .wa-card{max-width:320px; max-height:76vh; border-radius:1rem;} .hero-actions{flex-direction:column;} .hero-actions .hero-row{flex-direction:column;} .hero-actions .hero-row > *{width:100%;} .ruby-combo .talk-part{padding:13px 10px; font-size:13.5px;} .hero-portal-btn{font-size:14px !important; padding:13px 16px !important;} .voice-row{display:grid !important; grid-template-columns:1fr 1fr; gap:8px;} .voice-row button{width:100%; padding:9px 4px !important; font-size:11px !important;} .ruby-actions button{padding:11px 8px !important; font-size:12.5px !important;} .wa-btn{width:54px;height:54px; bottom:16px; right:12px;} .wa-btn svg{width:28px;height:28px;} .mobile-nav .m-btn{width:38px;height:38px;min-width:38px;min-height:38px;font-size:17px;} .orbit-btn{width:60px;height:60px;min-width:60px;min-height:60px;} .orbit-center{width:32px;height:32px;} .orbit-svg text{font-size:10px; letter-spacing:1.5px;} .orbit-new{font-size:7.5px; padding:2px 6px; top:-5px; right:-7px;} }
   @media(min-width:769px){ .hero-actions .hero-row{flex-direction:row;} }
 </style>
 </head>
@@ -175,7 +175,7 @@
       <button onclick="openPortal('teacher')" class="nav-btn" style="background:#2D9CDB;color:white">👩🏾‍🏫 Teacher Login</button>
       <button onclick="openPortal('parent')" class="nav-btn" style="background:#00D68F;color:white">👨‍👩‍👧 Parent Login</button>
     </nav>
-    <!-- MOBILE NAV - SMALL CIRCLES LEFT, BIG ORBIT BADGE FAR RIGHT -->
+    <!-- MOBILE NAV - ALL TOGETHER, ORBIT CLOSE TO OTHERS, WITH NEW TAG -->
     <div class="lg:hidden mt-2 pt-2 border-t border-white/60">
       <div class="mobile-nav">
         <div class="mobile-left">
@@ -187,7 +187,7 @@
           <button onclick="openPortal('teacher')" class="m-btn" title="Teacher Login" aria-label="Teacher Login" style="background:#2D9CDB;color:white">👩🏾‍🏫</button>
           <button onclick="openPortal('parent')" class="m-btn" title="Parent Login" aria-label="Parent Login" style="background:#00D68F;color:white">👨‍👩‍👧</button>
         </div>
-        <!-- FAR RIGHT, BIGGER, WORDS CIRCLING ICON, SOMETHING INSIDE -->
+        <!-- CLOSE TO OTHERS NOW + NEW TAG -->
         <div class="orbit-wrap">
           <button onclick="openPortal('learner')" class="orbit-btn" title="Ruby Online School - Tap to Enter" aria-label="Ruby Online School">
             <svg class="orbit-svg" viewBox="0 0 100 100" aria-hidden="true">
@@ -196,6 +196,7 @@
             </svg>
             <span class="orbit-center"><img src="img/ruby-logo.png" alt="Ruby" onerror="this.style.display='none'; this.parentElement.innerHTML='🎮';"></span>
           </button>
+          <span class="orbit-new">✨ NEW!</span>
         </div>
       </div>
     </div>
